@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fafaf7;
+  --surface: #ffffff;
+  --surface-subtle: #f3f2ed;
+  --foreground: #121714;
+  --body: #4a504c;
+  --muted: #656b67;
+  --border: #e4e2da;
+  --emerald: #15803d;
+  --emerald-dark: #14532d;
+  --whatsapp: #25d366;
+  --saffron: #ea580c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-emerald: var(--emerald);
+  --color-emerald-dark: var(--emerald-dark);
+  --color-whatsapp: var(--whatsapp);
+  --color-saffron: var(--saffron);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background: #ffffff;
+  border: 1px solid rgba(18, 23, 20, 0.08);
+  box-shadow:
+    0 1px 2px rgba(18, 23, 20, 0.04),
+    0 6px 20px -8px rgba(18, 23, 20, 0.06);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.card-surface:hover {
+  border-color: rgba(18, 23, 20, 0.15);
+  box-shadow:
+    0 4px 12px rgba(18, 23, 20, 0.06),
+    0 16px 32px -12px rgba(18, 23, 20, 0.11);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
