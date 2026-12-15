@@ -75,12 +75,12 @@ const CATEGORY_META: Record<
 const QUICK_CHIPS = ["Milk", "Samosa", "Mango", "Paracetamol", "Charger"];
 
 const UNIQUE_FEATURED_ITEMS = [
-  { shopSlug: "gupta-super-kirana", productId: "p-101" },
-  { shopSlug: "sharma-fresh-bakery", productId: "p-201" },
-  { shopSlug: "sharma-fresh-bakery", productId: "p-203" },
-  { shopSlug: "gupta-super-kirana", productId: "p-102" },
-  { shopSlug: "kisan-mart-fruits-veg", productId: "p-401" },
-  { shopSlug: "arogya-care-pharmacy", productId: "p-301" },
+  { shopSlug: "gupta-super-kirana", matchName: "Milk" },
+  { shopSlug: "sharma-fresh-bakery", matchName: "Multigrain" },
+  { shopSlug: "sharma-fresh-bakery", matchName: "Cake" },
+  { shopSlug: "gupta-super-kirana", matchName: "Atta" },
+  { shopSlug: "kisan-mart-fruits-veg", matchName: "Alphonso" },
+  { shopSlug: "arogya-care-pharmacy", matchName: "Dolo" },
 ];
 
 const SHOP_THUMBS: Record<string, string> = {
@@ -99,9 +99,12 @@ export default function HomePage() {
   const [onlyDelivery, setOnlyDelivery] = useState(false);
 
   const featuredItems = useMemo(() => {
-    return UNIQUE_FEATURED_ITEMS.map(({ shopSlug, productId }) => {
+    return UNIQUE_FEATURED_ITEMS.map(({ shopSlug, matchName }) => {
       const shop = shops.find((s) => s.slug === shopSlug);
-      const product = shop?.products.find((p) => p.id === productId);
+      const product =
+        shop?.products.find((p) =>
+          p.name.toLowerCase().includes(matchName.toLowerCase())
+        ) ?? shop?.products[0];
       return shop && product ? { shop, product } : null;
     }).filter((x): x is NonNullable<typeof x> => Boolean(x));
   }, [shops]);

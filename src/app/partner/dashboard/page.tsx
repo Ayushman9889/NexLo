@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import {
@@ -21,11 +21,23 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
+function subscribeOrigin() {
+  return () => undefined;
+}
+
 export default function PartnerDashboardPage() {
-  const { refreshShops } = useShopsData();
-  const [shop, setShop] = useState<Shop>(MOCK_SHOPS[0]);
-  const [isDemoFallback, setIsDemoFallback] = useState(true);
-  const [products, setProducts] = useState<Product[]>(MOCK_SHOPS[0].products);
+  const { shops, refreshShops } = useShopsData();
+  const origin = useSyncExternalStore(
+    subscribeOrigin,
+    () => window.location.origin,
+    () => "https://nexlo.in"
+  );
+  const initialShop = shops[0] ?? MOCK_SHOPS[0];
+  const [shop, setShop] = useState<Shop>(initialShop);
+  const [isDemoFallback, setIsDemoFallback] = useState(
+    initialShop.id.startsWith("shop-")
+  );
+  const [products, setProducts] = useState<Product[]>(initialShop.products);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [unit, setUnit] = useState("");
@@ -53,10 +65,7 @@ export default function PartnerDashboardPage() {
       .catch(() => undefined);
   }, []);
 
-  const shopUrl =
-    typeof window !== "undefined"
-      ? `${window.location.origin}/shop/${shop.slug}`
-      : `https://nexlo.in/shop/${shop.slug}`;
+  const shopUrl = `${origin}/shop/${shop.slug}`;
 
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -129,12 +138,19 @@ export default function PartnerDashboardPage() {
       prev.map((p) => (p.id === product.id ? { ...p, inStock: nextInStock } : p))
     );
 
+    if (!/^\d+$/.test(product.id)) {
+      return;
+    }
+
     try {
-      await fetch(`/api/products/${product.id}`, {
+      const res = await fetch(`/api/products/${product.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ inStock: nextInStock }),
       });
+      if (!res.ok) {
+        throw new Error("Failed to update stock status");
+      }
       await refreshShops();
     } catch {
       // revert on failure
@@ -143,6 +159,7 @@ export default function PartnerDashboardPage() {
           p.id === product.id ? { ...p, inStock: product.inStock } : p
         )
       );
+      setStatusMessage("Could not update stock status. Please try again.");
     }
   };
 
