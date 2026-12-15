@@ -98,9 +98,9 @@ export default function PartnerDashboardPage() {
             </h2>
             <form
               onSubmit={handleAddProduct}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-3"
+              className="grid grid-cols-2 sm:grid-cols-12 gap-3"
             >
-              <div className="sm:col-span-5">
+              <div className="col-span-2 sm:col-span-5">
                 <Input
                   placeholder="Product name (e.g. Amul Butter)"
                   value={name}
@@ -108,7 +108,7 @@ export default function PartnerDashboardPage() {
                   required
                 />
               </div>
-              <div className="sm:col-span-2">
+              <div className="col-span-1 sm:col-span-2">
                 <Input
                   type="number"
                   placeholder="Price ₹"
@@ -117,14 +117,14 @@ export default function PartnerDashboardPage() {
                   required
                 />
               </div>
-              <div className="sm:col-span-2">
+              <div className="col-span-1 sm:col-span-2">
                 <Input
                   placeholder="Unit (500g)"
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
                 />
               </div>
-              <div className="sm:col-span-3">
+              <div className="col-span-2 sm:col-span-3">
                 <Button type="submit" className="w-full h-11">
                   Add item
                 </Button>

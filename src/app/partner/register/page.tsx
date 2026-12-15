@@ -158,7 +158,7 @@ export default function PartnerRegisterPage() {
             </label>
             <select
               {...register("category")}
-              className="w-full h-11 rounded-xl border border-border bg-surface px-3.5 text-sm outline-none focus:ring-2 focus:ring-emerald/30 focus:border-emerald"
+              className="w-full h-11 rounded-xl border border-stone-200/90 bg-white px-3.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-700/15 focus:border-[#15803D]"
             >
               {SHOP_CATEGORIES.filter((c) => c !== "All").map((cat) => (
                 <option key={cat} value={cat}>
@@ -325,10 +325,10 @@ export default function PartnerRegisterPage() {
                     key={day}
                     type="button"
                     onClick={() => toggleDay(day)}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                    className={`px-3.5 min-h-[38px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                       active
-                        ? "bg-emerald text-white border-emerald"
-                        : "bg-surface text-muted border-border"
+                        ? "bg-[#15803D] text-white border-[#15803D]"
+                        : "bg-white text-stone-500 border-stone-200"
                     }`}
                   >
                     {day}

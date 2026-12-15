@@ -12,6 +12,7 @@ import {
   ChevronDown,
   LocateFixed,
   Check,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSavedShops } from "@/components/saved-shops-context";
@@ -34,59 +35,76 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     useLocationContext();
   const [locOpen, setLocOpen] = useState(false);
 
+  const shortArea = locationText.split(",")[0];
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#111817] pb-20 md:pb-0">
-      {/* Refined Minimalist Header */}
+    <div className="min-h-screen flex flex-col bg-[#FAFAF8] text-[#111817] pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+      {/* Sticky Minimalist Header */}
       <header className="sticky top-0 z-40 border-b border-stone-200/80 bg-[#FAFAF8]/90 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] flex items-center justify-between gap-4">
-          {/* Brand + Inline Neighborhood Selector */}
-          <div className="flex items-center gap-4 min-w-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-2.5 sm:gap-4">
+          {/* Brand + Responsive Location Pill */}
+          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Link href="/" className="flex items-center gap-2 shrink-0 group">
               <div className="w-8 h-8 rounded-lg bg-[#15803D] flex items-center justify-center shadow-xs group-hover:bg-[#166534] transition-colors">
                 <MapPin className="w-4 h-4 text-white" />
               </div>
-              <span className="text-xl font-extrabold tracking-tight text-[#111817]">
+              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#111817]">
                 NexLo
               </span>
             </Link>
 
-            <div className="hidden sm:block h-5 w-px bg-stone-200" />
+            <div className="h-4 w-px bg-stone-200 shrink-0" />
 
-            {/* Interactive Location Popover */}
-            <div className="relative hidden sm:block">
+            {/* Location Picker Trigger (Visible on ALL viewports) */}
+            <div className="relative min-w-0">
               <button
                 type="button"
                 onClick={() => setLocOpen((v) => !v)}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-stone-700 hover:bg-stone-200/50 transition-colors cursor-pointer max-w-[230px]"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full sm:rounded-lg bg-white sm:bg-transparent border border-stone-200/80 sm:border-transparent hover:bg-stone-200/50 text-xs font-medium text-stone-700 transition-colors cursor-pointer max-w-[165px] sm:max-w-[230px]"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 shrink-0" />
-                <span className="truncate">{locationText}</span>
+                <span className="truncate sm:hidden">{shortArea}</span>
+                <span className="truncate hidden sm:inline">{locationText}</span>
                 <ChevronDown className="w-3.5 h-3.5 text-stone-400 shrink-0" />
               </button>
 
+              {/* Desktop Popover */}
               <AnimatePresence>
                 {locOpen && (
                   <>
                     <div
-                      className="fixed inset-0 z-40"
+                      className="fixed inset-0 z-40 bg-black/25 sm:bg-transparent backdrop-blur-[1px] sm:backdrop-blur-none"
                       onClick={() => setLocOpen(false)}
                     />
                     <motion.div
-                      initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                      initial={{ opacity: 0, y: 8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 4, scale: 0.98 }}
-                      transition={{ duration: 0.15 }}
-                      className="absolute left-0 mt-2 w-72 rounded-2xl bg-white border border-stone-200 shadow-xl p-2 z-50"
+                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.16 }}
+                      className="fixed sm:absolute inset-x-3 bottom-20 sm:inset-x-auto sm:bottom-auto sm:left-0 sm:mt-2 sm:w-72 rounded-2xl bg-white border border-stone-200 shadow-2xl p-2.5 z-50"
                     >
+                      <div className="flex items-center justify-between px-2.5 py-1.5 sm:hidden">
+                        <span className="text-xs font-bold text-[#111817]">
+                          Choose neighborhood
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setLocOpen(false)}
+                          className="p-1 rounded-lg text-stone-400 hover:text-stone-700"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+
                       <button
                         type="button"
                         onClick={() => {
                           detectLocation();
                           setLocOpen(false);
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-3 py-3 sm:py-2.5 rounded-xl text-xs font-semibold text-[#15803D] bg-emerald-50/70 sm:bg-transparent hover:bg-emerald-50 transition-colors cursor-pointer"
                       >
-                        <LocateFixed className="w-4 h-4" />
+                        <LocateFixed className="w-4 h-4 shrink-0" />
                         {detecting
                           ? "Detecting GPS..."
                           : "Use my current GPS location"}
@@ -107,11 +125,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                               setLocationText(area);
                               setLocOpen(false);
                             }}
-                            className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer text-left"
+                            className="w-full flex items-center justify-between px-3 py-2.5 sm:py-2 rounded-xl text-xs font-medium text-stone-700 hover:bg-stone-50 transition-colors cursor-pointer text-left"
                           >
                             <span className="truncate">{area}</span>
                             {selected && (
-                              <Check className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
                             )}
                           </button>
                         );
@@ -157,16 +175,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </nav>
 
           {/* Right Actions */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               href="/partner/register"
-              className="hidden sm:inline-flex items-center text-xs font-semibold text-stone-600 hover:text-[#15803D] transition-colors"
+              className="hidden sm:inline-flex items-center text-xs font-semibold text-stone-600 hover:text-[#15803D] transition-colors px-2 py-1.5"
             >
               List a shop
             </Link>
             <Link
               href="/signin"
-              className="inline-flex items-center justify-center px-4 py-2 rounded-full text-xs font-semibold bg-[#111817] text-white hover:bg-stone-800 transition-colors"
+              className="inline-flex items-center justify-center px-3.5 sm:px-4 h-9 rounded-full text-xs font-semibold bg-[#111817] text-white hover:bg-stone-800 transition-colors"
             >
               Sign in
             </Link>
@@ -178,10 +196,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1">{children}</main>
 
       {/* Editorial Footer */}
-      <footer className="hidden md:block border-t border-stone-200/80 bg-white mt-24">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-            <div className="md:col-span-5 space-y-4">
+      <footer className="border-t border-stone-200/80 bg-white mt-16 sm:mt-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-12 gap-8 sm:gap-10">
+            <div className="col-span-2 sm:col-span-4 md:col-span-5 space-y-3.5">
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-lg bg-[#15803D] flex items-center justify-center">
                   <MapPin className="w-3.5 h-3.5 text-white" />
@@ -200,7 +218,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="md:col-span-2 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
                 Discover
               </h4>
               <ul className="space-y-2.5 text-sm text-stone-600">
@@ -211,7 +229,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </li>
                 <li>
                   <Link href="/map" className="hover:text-[#111817] transition-colors">
-                    Google Map View
+                    Google Map
                   </Link>
                 </li>
                 <li>
@@ -223,7 +241,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="md:col-span-3 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
                 For Shopkeepers
               </h4>
               <ul className="space-y-2.5 text-sm text-stone-600">
@@ -234,22 +252,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </li>
                 <li>
                   <Link href="/partner/register" className="hover:text-[#111817] transition-colors">
-                    Register Your Store
+                    Register Store
                   </Link>
                 </li>
                 <li>
                   <Link href="/partner/dashboard" className="hover:text-[#111817] transition-colors">
-                    Store Dashboard & QR
+                    Dashboard & QR
                   </Link>
                 </li>
               </ul>
             </div>
 
-            <div className="md:col-span-2 space-y-3">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-400">
+            <div className="col-span-2 sm:col-span-1 md:col-span-2 space-y-3">
+              <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
                 Account
               </h4>
-              <ul className="space-y-2.5 text-sm text-stone-600">
+              <ul className="flex sm:block gap-5 sm:gap-0 sm:space-y-2.5 text-sm text-stone-600">
                 <li>
                   <Link href="/signin" className="hover:text-[#111817] transition-colors">
                     Sign In
@@ -264,16 +282,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-stone-100 flex items-center justify-between text-xs text-stone-400">
+          <div className="mt-10 pt-6 border-t border-stone-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-stone-400">
             <span>© 2026 NexLo Technologies</span>
             <span>Built for local neighborhood commerce · PWA Ready</span>
           </div>
         </div>
       </footer>
 
-      {/* Mobile PWA Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-stone-200 bg-white/95 backdrop-blur-xl">
-        <div className="grid grid-cols-4 h-16 px-2">
+      {/* Mobile PWA Bottom Navigation with Safe Area */}
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-50 border-t border-stone-200/90 bg-white/95 backdrop-blur-xl pb-[env(safe-area-inset-bottom)]">
+        <div className="grid grid-cols-4 h-16 px-1">
           {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
             const active =
               href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -282,19 +300,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={href}
                 href={href}
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1 text-[11px] font-semibold transition-colors",
+                  "flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition-all active:scale-95",
                   active ? "text-[#15803D]" : "text-stone-500"
                 )}
               >
                 <div
                   className={cn(
-                    "relative px-3 py-1 rounded-full transition-colors",
+                    "relative px-3.5 py-1 rounded-full transition-colors",
                     active && "bg-emerald-50"
                   )}
                 >
-                  <Icon className="w-5 h-5" />
+                  <Icon className="w-[18px] h-[18px]" />
                   {href === "/saved" && savedIds.length > 0 && (
-                    <span className="absolute -top-0.5 right-0.5 px-1 min-w-4 h-4 flex items-center justify-center text-[9px] rounded-full bg-orange-600 text-white font-bold">
+                    <span className="absolute -top-0.5 right-0.5 px-1 min-w-4 h-4 flex items-center justify-center text-[9px] rounded-full bg-orange-600 text-white font-bold tabular-nums">
                       {savedIds.length}
                     </span>
                   )}

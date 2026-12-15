@@ -31,8 +31,8 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
   );
 
   return (
-    <article className="group flex flex-col bg-white rounded-2xl border border-stone-200/80 overflow-hidden hover:border-stone-300 hover:shadow-[0_12px_30px_-12px_rgba(17,24,23,0.12)] transition-all duration-300">
-      {/* Crisp Photo Frame */}
+    <article className="group flex flex-col bg-white rounded-2xl border border-stone-200/85 overflow-hidden hover:border-stone-300 hover:shadow-[0_14px_34px_-14px_rgba(17,24,23,0.14)] transition-all duration-300">
+      {/* Crisp Photo Frame with Subtle Inner Hairline */}
       <div className="relative aspect-[16/10] bg-stone-100 overflow-hidden">
         <Link href={`/shop/${shop.slug}`} className="block w-full h-full">
           <img
@@ -40,14 +40,15 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
             alt={shop.name}
             className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
           />
+          <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.06]" />
         </Link>
 
-        {/* Minimal Floating Bookmark */}
+        {/* Accessible 36px+ Touch Target Bookmark */}
         <button
           type="button"
           onClick={() => toggleSave(shop.id)}
           aria-label={saved ? "Remove from saved" : "Save shop"}
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-xs hover:scale-105 transition-transform cursor-pointer"
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur-md flex items-center justify-center shadow-xs hover:scale-105 active:scale-95 transition-transform cursor-pointer"
         >
           <Heart
             className={cn(
@@ -57,8 +58,8 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
           />
         </button>
 
-        {/* Single Subtle Distance Pill */}
-        <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md text-white text-[11px] font-medium tabular-nums">
+        {/* Single Clean Distance Badge */}
+        <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white text-[11px] font-medium tabular-nums">
           {formatDistance(shop.distanceMeters)}
         </span>
       </div>
@@ -66,11 +67,11 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
       {/* Breathable Editorial Body */}
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
         <div className="space-y-2">
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <Link
                 href={`/shop/${shop.slug}`}
-                className="font-bold text-[15px] text-[#111817] group-hover:text-[#15803D] transition-colors flex items-center gap-1.5"
+                className="font-bold text-[15px] sm:text-base text-[#111817] group-hover:text-[#15803D] transition-colors flex items-center gap-1.5 leading-snug"
               >
                 <span className="truncate">{shop.name}</span>
                 {shop.isVerified && (
@@ -99,7 +100,7 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
           </div>
 
           {matchedProductName ? (
-            <p className="text-xs font-medium text-emerald-800 bg-emerald-50/80 border border-emerald-200/60 px-2.5 py-1 rounded-lg truncate">
+            <p className="text-xs font-medium text-emerald-900 bg-emerald-50/80 border border-emerald-200/60 px-2.5 py-1.5 rounded-lg truncate">
               In stock: <span className="font-semibold">{matchedProductName}</span>
             </p>
           ) : (
@@ -109,13 +110,13 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
           )}
         </div>
 
-        {/* Clean Metadata & Direct Actions */}
+        {/* Clean Metadata & Mobile-Ergonomic Actions */}
         <div className="pt-3 border-t border-stone-100 space-y-3">
           <div className="flex items-center justify-between text-[11px] text-stone-500">
-            <span className="inline-flex items-center gap-1 font-medium text-stone-700">
+            <span className="inline-flex items-center gap-1.5 font-medium text-stone-700">
               {shop.deliversLocally ? (
                 <>
-                  <Truck className="w-3.5 h-3.5 text-emerald-700" />
+                  <Truck className="w-3.5 h-3.5 text-[#15803D]" />
                   Local delivery
                 </>
               ) : (
@@ -130,12 +131,12 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-2">
+          <div className="grid grid-cols-2 gap-2.5">
             <a
               href={buildWhatsAppInquiryUrl(shop.whatsapp, shop.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366]/12 text-[#128C7E] hover:bg-[#25D366] hover:text-white text-xs font-semibold transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 h-9 rounded-xl bg-[#25D366]/12 text-[#128C7E] hover:bg-[#25D366] hover:text-white text-xs font-semibold transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               WhatsApp
@@ -143,9 +144,9 @@ export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
 
             <Link
               href={`/shop/${shop.slug}`}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-[#111817] hover:text-[#15803D] transition-colors"
+              className="inline-flex items-center justify-center gap-1 h-9 rounded-xl border border-stone-200/90 bg-[#FAFAF8] text-[#111817] hover:bg-stone-100 text-xs font-semibold transition-colors"
             >
-              <span>View catalog ({shop.products.length})</span>
+              <span>Catalog ({shop.products.length})</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>

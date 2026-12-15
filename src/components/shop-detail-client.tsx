@@ -2,9 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowLeft,
   BadgeCheck,
+  ChevronUp,
   Clock,
   Heart,
   MapPin,
@@ -16,6 +18,7 @@ import {
   Store,
   ThumbsUp,
   Truck,
+  X,
 } from "lucide-react";
 import type { CartItem, FulfillmentMode, Shop } from "@/types/nexlo";
 import {
@@ -43,6 +46,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
   );
   const [customerNote, setCustomerNote] = useState("");
   const [showPreview, setShowPreview] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
   const updateQuantity = (productId: string, delta: number) => {
     setQuantities((prev) => {
@@ -82,22 +86,22 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
   const embedMapUrl = `https://maps.google.com/maps?q=${shop.latitude},${shop.longitude}&z=16&output=embed`;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-28 lg:pb-16 space-y-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 pb-28 lg:pb-16 space-y-7 sm:space-y-10">
       {/* Breadcrumb + Save */}
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-[#111817] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-[#111817] transition-colors py-1"
         >
           <ArrowLeft className="w-4 h-4" />
-          Back to nearby shops
+          Back to shops
         </Link>
 
         <button
           type="button"
           onClick={() => toggleSave(shop.id)}
           aria-label={saved ? "Remove from saved" : "Save shop"}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-stone-200 bg-white text-xs font-semibold text-[#111817] hover:bg-stone-50 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full border border-stone-200 bg-white text-xs font-semibold text-[#111817] hover:bg-stone-50 transition-colors cursor-pointer"
         >
           <Heart
             className={cn(
@@ -109,18 +113,19 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         </button>
       </div>
 
-      {/* Light Editorial Storefront Header */}
-      <section className="rounded-3xl bg-white border border-stone-200/80 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-5 h-60 sm:h-72 lg:h-auto bg-stone-100">
+      {/* Storefront Header */}
+      <section className="rounded-3xl bg-white border border-stone-200/85 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="lg:col-span-5 aspect-[16/10] lg:aspect-auto lg:h-auto bg-stone-100 relative">
           <img
             src={shop.coverImage}
             alt={shop.name}
             className="w-full h-full object-cover"
           />
+          <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.05]" />
         </div>
 
-        <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
-          <div className="space-y-4">
+        <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between gap-5 sm:gap-6">
+          <div className="space-y-3.5 sm:space-y-4">
             <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
               <span
                 className={cn(
@@ -148,27 +153,27 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 ) : (
                   <>
                     <Store className="w-3.5 h-3.5 text-orange-600" />
-                    Store pickup only
+                    Pickup only
                   </>
                 )}
               </span>
 
-              <span className="inline-flex items-center gap-1 text-stone-500 px-1">
+              <span className="inline-flex items-center gap-1 text-stone-500 px-1 tabular-nums">
                 <ThumbsUp className="w-3.5 h-3.5 text-amber-600" />
-                {shop.recommendations} neighbor recommendations
+                {shop.recommendations} neighbors
               </span>
             </div>
 
             <div>
-              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111817] flex items-center gap-2">
+              <h1 className="text-2xl sm:text-4xl font-extrabold text-[#111817] flex items-center gap-2 leading-tight">
                 <span>{shop.name}</span>
                 {shop.isVerified && (
-                  <BadgeCheck className="w-6 h-6 text-[#15803D] shrink-0" />
+                  <BadgeCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#15803D] shrink-0" />
                 )}
               </h1>
               <p className="text-xs sm:text-sm text-stone-500 mt-1">
-                {shop.category} · Owner: {shop.ownerName} · Serving{" "}
-                {shop.area} since {shop.servingSince}
+                {shop.category} · Owner: {shop.ownerName} · Est.{" "}
+                {shop.servingSince}
               </p>
             </div>
 
@@ -176,10 +181,10 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               {shop.tagline}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1 text-xs">
               <div className="rounded-xl bg-[#FAFAF8] border border-stone-200/70 p-3 flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0">
                   <p className="font-semibold text-[#111817]">
                     {shop.address}, {shop.city}
                   </p>
@@ -191,7 +196,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
 
               <div className="rounded-xl bg-[#FAFAF8] border border-stone-200/70 p-3 flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-orange-600 shrink-0 mt-0.5" />
-                <div>
+                <div className="min-w-0">
                   <p className="font-semibold text-[#111817] tabular-nums">
                     {shop.openingTime} – {shop.closingTime}
                   </p>
@@ -203,13 +208,15 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5 pt-2 border-t border-stone-100">
+          {/* 3-Column Mobile / Inline Desktop Actions */}
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 sm:gap-2.5 pt-2 border-t border-stone-100">
             <a
               href={`tel:${shop.phone}`}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-[#111817] text-xs font-semibold hover:bg-stone-50 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-4 rounded-xl border border-stone-200 bg-white text-[#111817] text-xs font-semibold hover:bg-stone-50 transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-[#15803D]" />
-              Call {shop.phone}
+              <Phone className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+              <span className="sm:hidden">Call</span>
+              <span className="hidden sm:inline">Call {shop.phone}</span>
             </a>
             <a
               href={buildGoogleMapsDirectionsUrl(
@@ -219,19 +226,20 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-[#111817] text-xs font-semibold hover:bg-stone-50 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-4 rounded-xl border border-stone-200 bg-white text-[#111817] text-xs font-semibold hover:bg-stone-50 transition-colors"
             >
-              <Navigation className="w-3.5 h-3.5 text-orange-600" />
-              Google Maps Directions
+              <Navigation className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+              <span>Directions</span>
             </a>
             <a
               href={buildWhatsAppInquiryUrl(shop.whatsapp, shop.name)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-semibold hover:bg-emerald-600 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 h-10 px-3 sm:px-4 rounded-xl bg-[#25D366] text-white text-xs font-semibold hover:bg-emerald-600 transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5" />
-              Quick chat on WhatsApp
+              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">Chat</span>
+              <span className="hidden sm:inline">Quick chat</span>
             </a>
           </div>
         </div>
@@ -239,11 +247,11 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
 
       {/* Catalog + Order Builder */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Catalog (8 cols) */}
+        {/* Catalog */}
         <div className="lg:col-span-8 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-xl font-extrabold text-[#111817]">
+              <h2 className="text-lg sm:text-xl font-extrabold text-[#111817]">
                 Available in store ({shop.products.length})
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
@@ -252,7 +260,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               </p>
             </div>
 
-            <div className="inline-flex rounded-xl border border-stone-200 bg-white p-1">
+            <div className="inline-flex self-start rounded-xl border border-stone-200 bg-white p-1">
               {shop.deliversLocally && (
                 <button
                   type="button"
@@ -282,15 +290,15 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
             {shop.products.map((product) => {
               const qty = quantities[product.id] ?? 0;
               return (
                 <div
                   key={product.id}
-                  className="rounded-2xl bg-white border border-stone-200/80 p-3.5 flex gap-4 items-center hover:border-stone-300 transition-colors"
+                  className="rounded-2xl bg-white border border-stone-200/85 p-3 sm:p-3.5 flex gap-3.5 sm:gap-4 items-center hover:border-stone-300 transition-colors"
                 >
-                  <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-black/[0.04]">
+                  <div className="relative w-22 h-22 sm:w-24 sm:h-24 rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-black/[0.05]">
                     <img
                       src={product.imageUrl}
                       alt={product.name}
@@ -303,7 +311,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                     )}
                   </div>
 
-                  <div className="flex-1 min-w-0 flex flex-col justify-between h-24 py-0.5">
+                  <div className="flex-1 min-w-0 flex flex-col justify-between h-22 sm:h-24 py-0.5">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
                         {product.category}
@@ -323,13 +331,13 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, 1)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 text-[#15803D] text-xs font-bold hover:bg-[#15803D] hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3.5 h-8 rounded-lg border border-emerald-200 bg-emerald-50/70 text-[#15803D] text-xs font-bold hover:bg-[#15803D] hover:text-white transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-2 rounded-lg bg-[#15803D] text-white px-2.5 py-1">
+                        <div className="inline-flex items-center gap-2.5 rounded-lg bg-[#15803D] text-white px-2.5 h-8">
                           <button
                             type="button"
                             onClick={() => updateQuantity(product.id, -1)}
@@ -359,9 +367,9 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
           </div>
         </div>
 
-        {/* Right Sidebar: WhatsApp Order Builder + Message Preview + Embedded Map */}
+        {/* Desktop Sidebar + Map */}
         <aside className="lg:col-span-4 space-y-5">
-          <div className="rounded-2xl bg-white border border-stone-200/90 p-5 space-y-4">
+          <div className="hidden lg:block rounded-2xl bg-white border border-stone-200/90 p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-base text-[#111817]">
                 WhatsApp Order List
@@ -456,7 +464,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </p>
           </div>
 
-          {/* Embedded Google Map */}
+          {/* Embedded Google Map (Visible on all screen sizes) */}
           <div className="rounded-2xl bg-white border border-stone-200/90 overflow-hidden">
             <div className="h-44 bg-stone-100">
               <iframe
@@ -493,35 +501,117 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         </aside>
       </div>
 
+      {/* Mobile Interactive Order Review Bottom Sheet */}
+      <AnimatePresence>
+        {mobileDrawerOpen && (
+          <>
+            <div
+              className="lg:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]"
+              onClick={() => setMobileDrawerOpen(false)}
+            />
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 320 }}
+              className="lg:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white border-t border-stone-200 p-5 pb-8 space-y-4 max-h-[82vh] overflow-y-auto"
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-bold text-base text-[#111817]">
+                    Review WhatsApp Order
+                  </h3>
+                  <p className="text-xs text-stone-500">
+                    {shop.name} ·{" "}
+                    {mode === "delivery" ? "Home delivery" : "Store pickup"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileDrawerOpen(false)}
+                  className="p-2 rounded-full bg-stone-100 text-stone-600"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="divide-y divide-stone-100">
+                {cartItems.map(({ product, quantity }) => (
+                  <div
+                    key={product.id}
+                    className="py-2.5 flex items-center justify-between text-sm"
+                  >
+                    <span className="font-medium text-stone-800">
+                      {quantity}× {product.name}
+                    </span>
+                    <span className="font-bold text-[#111817] tabular-nums">
+                      ₹{product.price * quantity}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-between pt-2 border-t border-stone-200 text-base font-extrabold tabular-nums">
+                <span>Estimated Total</span>
+                <span>₹{totalAmount}</span>
+              </div>
+
+              <input
+                type="text"
+                value={customerNote}
+                onChange={(e) => setCustomerNote(e.target.value)}
+                placeholder="Optional note (address or pickup time)..."
+                className="w-full h-11 px-3.5 rounded-xl border border-stone-200 bg-[#FAFAF8] text-base outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700"
+              />
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-[#25D366] text-white text-sm font-bold hover:bg-emerald-600 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Send Order on WhatsApp
+              </a>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
       {/* Mobile Sticky WhatsApp Bar */}
-      <div className="lg:hidden fixed bottom-16 inset-x-0 z-40 px-4">
-        <div className="rounded-2xl bg-[#111817] text-white p-3.5 shadow-2xl flex items-center justify-between gap-4 border border-stone-800">
-          <div>
-            {totalCount > 0 ? (
-              <>
-                <p className="text-[11px] text-stone-300 tabular-nums">
+      <div className="lg:hidden fixed bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] inset-x-0 z-40 px-4">
+        <div className="rounded-2xl bg-[#111817] text-white p-3 shadow-2xl flex items-center justify-between gap-3 border border-stone-800">
+          {totalCount > 0 ? (
+            <button
+              type="button"
+              onClick={() => setMobileDrawerOpen(true)}
+              className="flex items-center gap-2 text-left min-w-0 cursor-pointer"
+            >
+              <div>
+                <p className="text-[11px] text-stone-300 flex items-center gap-1 tabular-nums">
                   {totalCount} {totalCount === 1 ? "item" : "items"} ·{" "}
-                  {mode === "delivery" ? "Home delivery" : "Store pickup"}
+                  {mode === "delivery" ? "Delivery" : "Pickup"}
+                  <ChevronUp className="w-3.5 h-3.5 text-emerald-400" />
                 </p>
                 <p className="text-base font-extrabold tabular-nums">
                   ₹{totalAmount}
                 </p>
-              </>
-            ) : (
-              <>
-                <p className="text-[11px] text-stone-300">
-                  Direct to {shop.ownerName}
-                </p>
-                <p className="text-sm font-bold">Message on WhatsApp</p>
-              </>
-            )}
-          </div>
+              </div>
+            </button>
+          ) : (
+            <div>
+              <p className="text-[11px] text-stone-300">
+                Direct to {shop.ownerName}
+              </p>
+              <p className="text-sm font-bold">Message on WhatsApp</p>
+            </div>
+          )}
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-emerald-600 transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-emerald-600 transition-colors shrink-0"
           >
             <MessageCircle className="w-4 h-4" />
             {totalCount > 0 ? "Order on WhatsApp" : "Chat now"}
