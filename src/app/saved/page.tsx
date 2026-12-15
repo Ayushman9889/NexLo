@@ -12,42 +12,39 @@ export default function SavedShopsPage() {
   const savedShops = MOCK_SHOPS.filter((shop) => savedIds.includes(shop.id));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
+    <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
-          Your Bookmarks
-        </p>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111817] mt-1">
-          Saved neighborhood shops
+        <h1 className="text-xl sm:text-2xl font-extrabold text-zinc-900">
+          Saved neighborhood stores
         </h1>
-        <p className="text-sm text-stone-500 mt-1">
-          Quickly reorder from your go-to kirana, bakery, pharmacy, or repair
-          shop.
+        <p className="text-xs sm:text-sm text-zinc-500 mt-0.5">
+          Keep your everyday kirana, bakery, pharmacy, and hardware stores one
+          tap away.
         </p>
       </div>
 
       {savedShops.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-12 text-center space-y-4">
-          <div className="w-12 h-12 rounded-2xl bg-stone-100 text-stone-500 flex items-center justify-center mx-auto">
-            <Heart className="w-6 h-6" />
+        <div className="rounded-2xl border border-dashed border-zinc-300 bg-[#F7F7F5] p-12 text-center space-y-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-white border border-zinc-200 text-zinc-500 flex items-center justify-center mx-auto">
+            <Heart className="w-5 h-5" />
           </div>
-          <h2 className="text-lg font-bold text-[#111817]">
+          <h2 className="text-base font-bold text-zinc-900">
             No saved stores yet
           </h2>
-          <p className="text-sm text-stone-500 max-w-md mx-auto">
-            Tap the heart icon on any store card to keep your trusted local
-            shops one tap away.
+          <p className="text-xs sm:text-sm text-zinc-500 max-w-md mx-auto">
+            Tap the heart icon on any store photo to bookmark it here for quick
+            WhatsApp reorders.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111817] text-white text-xs font-semibold hover:bg-stone-800 transition-colors"
+            className="inline-flex items-center gap-2 px-5 h-10 rounded-full bg-zinc-900 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors"
           >
             <Compass className="w-4 h-4" />
-            Explore nearby shops
+            Explore nearby stores
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-7">
           {savedShops.map((shop) => (
             <ShopCard key={shop.id} shop={shop} />
           ))}

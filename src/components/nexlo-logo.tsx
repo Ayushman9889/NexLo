@@ -4,34 +4,28 @@ import { cn } from "@/lib/utils";
 interface NexLoLogoProps {
   size?: "sm" | "md" | "lg";
   inverted?: boolean;
-  showTagline?: boolean;
   className?: string;
 }
 
 export function NexLoMark({ className = "w-8 h-8" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 36 36"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      {/* Precision geometric rounded-pin base */}
+      <rect width="36" height="36" rx="10" fill="#0F6B3E" />
+      {/* Precision ribbon monogram forming geometric 'N' + roof/location vertex */}
       <path
-        d="M20 3C11.163 3 4 10.163 4 19C4 26.8 11.4 33.9 18.25 37.3C19.35 37.85 20.65 37.85 21.75 37.3C28.6 33.9 36 26.8 36 19C36 10.163 28.837 3 20 3Z"
-        fill="#15803D"
-      />
-      {/* Stylized 'N' / neighborhood street path */}
-      <path
-        d="M13.5 25.5V14.5C13.5 13.67 14.52 13.28 15.08 13.89L24.92 24.61C25.48 25.22 26.5 24.83 26.5 24V13.5"
+        d="M10.5 25V12.2C10.5 11.22 11.72 10.76 12.37 11.5L23.63 24.5C24.28 25.24 25.5 24.78 25.5 23.8V11"
         stroke="#FFFFFF"
-        strokeWidth="3.1"
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Warm local storefront beacon */}
-      <circle cx="30.5" cy="9.5" r="4.5" fill="#EA580C" stroke="#FAFAF8" strokeWidth="2" />
+      <circle cx="25.5" cy="11" r="2.6" fill="#4ADE80" />
     </svg>
   );
 }
@@ -39,42 +33,29 @@ export function NexLoMark({ className = "w-8 h-8" }: { className?: string }) {
 export function NexLoLogo({
   size = "md",
   inverted = false,
-  showTagline = false,
   className,
 }: NexLoLogoProps) {
   const markSize =
     size === "sm" ? "w-7 h-7" : size === "lg" ? "w-10 h-10" : "w-8 h-8";
   const textSize =
     size === "sm"
-      ? "text-lg"
+      ? "text-[18px]"
       : size === "lg"
-        ? "text-2xl"
-        : "text-[21px]";
+        ? "text-[24px]"
+        : "text-[20px]";
 
   return (
-    <div className={cn("inline-flex items-center gap-2.5", className)}>
+    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <NexLoMark className={markSize} />
-      <div className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "font-extrabold tracking-[-0.04em]",
-            textSize,
-            inverted ? "text-white" : "text-[#111817]"
-          )}
-        >
-          Nex<span className={inverted ? "text-emerald-400" : "text-[#15803D]"}>Lo</span>
-        </span>
-        {showTagline && (
-          <span
-            className={cn(
-              "text-[9px] font-semibold uppercase tracking-[0.14em] mt-0.5",
-              inverted ? "text-stone-400" : "text-stone-400"
-            )}
-          >
-            Local Market
-          </span>
+      <span
+        className={cn(
+          "font-extrabold tracking-[-0.045em] leading-none",
+          textSize,
+          inverted ? "text-white" : "text-zinc-900"
         )}
-      </div>
+      >
+        nex<span className={inverted ? "text-emerald-400" : "text-[#0F6B3E]"}>lo</span>
+      </span>
     </div>
   );
 }

@@ -34,28 +34,25 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
-      <div className="rounded-3xl bg-white border border-stone-200/90 shadow-[0_18px_44px_-18px_rgba(17,24,23,0.12)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <div className="md:col-span-5 relative bg-[#111817] min-h-[180px] md:min-h-[480px] flex flex-col justify-between p-6 text-white">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div className="rounded-3xl bg-white card-elevated border border-zinc-200/80 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div className="md:col-span-5 relative bg-zinc-900 min-h-[170px] md:min-h-[470px] flex flex-col justify-between p-6 text-white">
           <img
             src="/images/shop-produce.jpg"
             alt="Fresh neighborhood market"
-            className="absolute inset-0 w-full h-full object-cover opacity-40"
+            className="absolute inset-0 w-full h-full object-cover opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#111817] via-[#111817]/60 to-[#111817]/25" />
+          <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/50 to-zinc-950/20" />
 
           <div className="relative z-10">
             <NexLoLogo size="sm" inverted />
           </div>
 
           <div className="relative z-10 space-y-1.5">
-            <h2 className="text-xl sm:text-2xl font-extrabold leading-snug">
-              Shop local.{" "}
-              <span className="font-editorial text-emerald-400">
-                Connect directly.
-              </span>
+            <h2 className="text-xl font-extrabold leading-snug">
+              Shop local. Connect directly.
             </h2>
-            <p className="text-xs text-stone-300 leading-relaxed">
+            <p className="text-xs text-zinc-300 leading-relaxed">
               Bookmark your regular kirana, bakery, and pharmacy—or register
               your own store in 2 minutes.
             </p>
@@ -65,23 +62,23 @@ export default function SignUpPage() {
         <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
           <div className="max-w-sm w-full mx-auto space-y-5">
             <div>
-              <h1 className="text-2xl font-extrabold text-[#111817]">
+              <h1 className="text-2xl font-extrabold text-zinc-900">
                 Create your account
               </h1>
-              <p className="text-xs sm:text-sm text-stone-500 mt-1">
+              <p className="text-xs sm:text-sm text-zinc-500 mt-1">
                 Join NexLo for free
               </p>
             </div>
 
             {createdName ? (
               <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-3">
-                <CheckCircle2 className="w-8 h-8 text-[#15803D] mx-auto" />
-                <p className="text-sm font-semibold text-emerald-900">
+                <CheckCircle2 className="w-8 h-8 text-[#0F6B3E] mx-auto" />
+                <p className="text-sm font-semibold text-emerald-950">
                   Welcome, {createdName}! Your NexLo account is ready.
                 </p>
                 <Link
                   href="/"
-                  className="inline-block px-5 py-2.5 rounded-xl bg-[#15803D] text-white text-xs font-semibold"
+                  className="inline-block px-5 py-2.5 rounded-xl bg-[#0F6B3E] text-white text-xs font-semibold"
                 >
                   Start exploring
                 </Link>
@@ -89,7 +86,7 @@ export default function SignUpPage() {
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
                     Full name
                   </label>
                   <Input
@@ -105,7 +102,7 @@ export default function SignUpPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
                     Email address
                   </label>
                   <Input
@@ -122,7 +119,7 @@ export default function SignUpPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
                     Password
                   </label>
                   <Input
@@ -142,11 +139,11 @@ export default function SignUpPage() {
                   Create account
                 </Button>
 
-                <p className="text-center text-xs text-stone-500 pt-1">
+                <p className="text-center text-xs text-zinc-500 pt-1">
                   Already have an account?{" "}
                   <Link
                     href="/signin"
-                    className="text-[#15803D] font-bold hover:underline"
+                    className="text-[#0F6B3E] font-bold hover:underline"
                   >
                     Sign in
                   </Link>

@@ -7,13 +7,13 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-emerald-700 text-white hover:bg-emerald-800 shadow-xs",
-        whatsapp: "bg-[#25D366] text-white hover:bg-emerald-600 shadow-xs",
+        default: "bg-[#0F6B3E] text-white hover:bg-[#0B522F] shadow-xs",
+        whatsapp: "bg-[#25D366] text-white hover:bg-[#1EBE5D] shadow-xs",
         saffron: "bg-orange-600 text-white hover:bg-orange-700 shadow-xs",
-        dark: "bg-[#111817] text-white hover:bg-stone-800 shadow-xs",
+        dark: "bg-zinc-900 text-white hover:bg-zinc-800 shadow-xs",
         outline:
-          "border border-stone-200 bg-white text-[#111817] hover:bg-stone-50",
-        ghost: "text-[#111817] hover:bg-stone-100",
+          "border border-zinc-200 bg-white text-zinc-900 hover:bg-zinc-50",
+        ghost: "text-zinc-900 hover:bg-zinc-100",
       },
       size: {
         default: "h-10 px-4 py-2",

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf8;
+  --background: #ffffff;
   --surface: #ffffff;
-  --foreground: #111817;
-  --muted: #666a67;
-  --border: #e7e5e0;
-  --emerald: #15803d;
-  --emerald-bright: #16a34a;
+  --surface-subtle: #f7f7f5;
+  --foreground: #18181b;
+  --muted: #71717a;
+  --border: #e4e4e7;
+  --emerald: #0f6b3e;
+  --emerald-dark: #0b522f;
   --whatsapp: #25d366;
   --saffron: #ea580c;
-  --amber: #d97706;
 }
 
 @theme inline {
@@ -20,13 +20,11 @@
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-emerald: var(--emerald);
-  --color-emerald-dark: #166534;
+  --color-emerald-dark: var(--emerald-dark);
   --color-whatsapp: var(--whatsapp);
   --color-saffron: var(--saffron);
-  --color-amber: var(--amber);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-serif-accent: var(--font-instrument), Georgia, serif;
 }
 
 body {
@@ -42,15 +40,21 @@ h1, h2, h3, h4 {
   letter-spacing: -0.025em;
 }
 
-.font-editorial {
-  font-family: var(--font-serif-accent);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 4px 16px rgba(24, 24, 27, 0.04);
+}
+
+.card-elevated:hover {
+  box-shadow:
+    0 2px 6px rgba(24, 24, 27, 0.05),
+    0 12px 32px -6px rgba(24, 24, 27, 0.1);
 }
 
 .no-scrollbar::-webkit-scrollbar {

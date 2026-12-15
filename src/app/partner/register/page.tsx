@@ -90,7 +90,7 @@ export default function PartnerRegisterPage() {
             </Link>
             <Link
               href="/"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-border text-sm font-semibold hover:bg-slate-50 transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-zinc-200 text-sm font-semibold hover:bg-zinc-50 transition-colors"
             >
               View Discovery Feed
             </Link>
@@ -158,7 +158,7 @@ export default function PartnerRegisterPage() {
             </label>
             <select
               {...register("category")}
-              className="w-full h-11 rounded-xl border border-stone-200/90 bg-white px-3.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-emerald-700/15 focus:border-[#15803D]"
+              className="w-full h-11 rounded-xl border border-zinc-200 bg-white px-3.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-[#0F6B3E]/15 focus:border-[#0F6B3E]"
             >
               {SHOP_CATEGORIES.filter((c) => c !== "All").map((cat) => (
                 <option key={cat} value={cat}>
@@ -327,8 +327,8 @@ export default function PartnerRegisterPage() {
                     onClick={() => toggleDay(day)}
                     className={`px-3.5 min-h-[38px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#15803D] text-white border-[#15803D]"
-                        : "bg-white text-stone-500 border-stone-200"
+                        ? "bg-[#0F6B3E] text-white border-[#0F6B3E]"
+                        : "bg-white text-zinc-500 border-zinc-200"
                     }`}
                   >
                     {day}

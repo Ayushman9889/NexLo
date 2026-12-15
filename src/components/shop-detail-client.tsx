@@ -97,168 +97,152 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
   const embedMapUrl = `https://maps.google.com/maps?q=${shop.latitude},${shop.longitude}&z=16&output=embed`;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 pb-28 lg:pb-12 space-y-5 sm:space-y-7">
-      {/* Top Bar */}
-      <div className="flex items-center justify-between gap-4">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500 hover:text-[#111817] transition-colors py-1"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          All local shops
-        </Link>
-
-        <button
-          type="button"
-          onClick={() => toggleSave(shop.id)}
-          aria-label={saved ? "Remove from saved" : "Save shop"}
-          className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full border border-stone-200 bg-white text-xs font-semibold text-[#111817] hover:bg-stone-50 transition-colors cursor-pointer"
-        >
-          <Heart
-            className={cn(
-              "w-3.5 h-3.5",
-              saved ? "fill-red-500 text-red-500" : "text-stone-500"
-            )}
-          />
-          {saved ? "Saved" : "Save"}
-        </button>
-      </div>
-
-      {/* Compact Storefront Card */}
-      <section className="rounded-2xl bg-white border border-stone-200/85 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-5 aspect-[16/9] lg:aspect-auto bg-stone-100 relative">
+    <div className="max-w-[1320px] mx-auto sm:px-6 lg:px-8 pb-28 lg:pb-12">
+      {/* Banner Photo + Overlapping Storefront Sheet */}
+      <div className="relative">
+        <div className="h-44 sm:h-60 sm:mt-4 sm:rounded-3xl overflow-hidden bg-zinc-100 relative">
           <img
             src={shop.coverImage}
             alt={shop.name}
             className="w-full h-full object-cover"
           />
-          <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.05]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/25" />
+
+          <div className="absolute top-3.5 inset-x-4 flex items-center justify-between">
+            <Link
+              href="/"
+              className="w-9 h-9 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center text-zinc-900 shadow-sm hover:scale-105 transition-transform"
+              aria-label="Back to shops"
+            >
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => toggleSave(shop.id)}
+              aria-label={saved ? "Remove from saved" : "Save shop"}
+              className="w-9 h-9 rounded-full bg-white/95 backdrop-blur-md flex items-center justify-center shadow-sm hover:scale-105 transition-transform cursor-pointer"
+            >
+              <Heart
+                className={cn(
+                  "w-4 h-4 transition-colors",
+                  saved ? "fill-red-500 text-red-500" : "text-zinc-800"
+                )}
+              />
+            </button>
+          </div>
         </div>
 
-        <div className="lg:col-span-7 p-4 sm:p-6 lg:p-7 flex flex-col justify-between gap-4">
-          <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-              <span
-                className={cn(
-                  "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border",
-                  open
-                    ? "bg-emerald-50 border-emerald-200 text-emerald-800"
-                    : "bg-stone-100 border-stone-200 text-stone-600"
-                )}
-              >
+        {/* Overlapping Storefront Info Sheet */}
+        <div className="relative -mt-8 mx-3 sm:mx-6 rounded-2xl bg-white card-elevated border border-zinc-200/70 p-4 sm:p-6 space-y-4">
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
                 <span
                   className={cn(
-                    "w-1.5 h-1.5 rounded-full",
-                    open ? "bg-emerald-600" : "bg-stone-400"
+                    "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full",
+                    open
+                      ? "bg-emerald-50 text-[#0F6B3E]"
+                      : "bg-zinc-100 text-zinc-500"
                   )}
-                />
-                {open ? "Open now" : "Closed"}
-              </span>
+                >
+                  <span
+                    className={cn(
+                      "w-1.5 h-1.5 rounded-full",
+                      open ? "bg-emerald-600" : "bg-zinc-400"
+                    )}
+                  />
+                  {open ? "Open now" : "Closed"}
+                </span>
 
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-700">
-                {shop.deliversLocally ? (
-                  <>
-                    <Truck className="w-3 h-3 text-[#15803D]" />
-                    Local delivery
-                  </>
-                ) : (
-                  <>
-                    <Store className="w-3 h-3 text-orange-600" />
-                    Pickup only
-                  </>
-                )}
-              </span>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F7F7F5] text-zinc-700">
+                  {shop.deliversLocally ? (
+                    <>
+                      <Truck className="w-3 h-3 text-[#0F6B3E]" />
+                      Home delivery
+                    </>
+                  ) : (
+                    <>
+                      <Store className="w-3 h-3 text-orange-600" />
+                      Store pickup only
+                    </>
+                  )}
+                </span>
 
-              <span className="inline-flex items-center gap-1 text-stone-500 tabular-nums">
-                <ThumbsUp className="w-3 h-3 text-amber-600" />
-                {shop.recommendations} neighbors
-              </span>
-            </div>
+                <span className="inline-flex items-center gap-1 text-zinc-600 tabular-nums">
+                  <ThumbsUp className="w-3 h-3 text-amber-600" />
+                  {shop.recommendations}
+                </span>
+              </div>
 
-            <div>
-              <h1 className="text-xl sm:text-3xl font-extrabold text-[#111817] flex items-center gap-2 leading-tight">
+              <h1 className="text-xl sm:text-3xl font-extrabold text-zinc-900 flex items-center gap-2">
                 <span>{shop.name}</span>
                 {shop.isVerified && (
-                  <BadgeCheck className="w-5 h-5 text-[#15803D] shrink-0" />
+                  <BadgeCheck className="w-5 h-5 text-[#0F6B3E] shrink-0" />
                 )}
               </h1>
-              <p className="text-xs text-stone-500 mt-0.5">
-                {shop.category} · Owner: {shop.ownerName} · Est.{" "}
-                {shop.servingSince}
+
+              <p className="text-xs sm:text-sm text-zinc-500">
+                {shop.category} · {shop.tagline}
               </p>
-            </div>
 
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              {shop.tagline}
-            </p>
-
-            {/* Single Clean Info Strip */}
-            <div className="rounded-xl bg-[#FAFAF8] border border-stone-200/70 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <span className="flex items-center gap-1.5 text-[#111817] font-medium min-w-0">
-                <MapPin className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
-                <span className="truncate">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 pt-1 tabular-nums">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-[#0F6B3E]" />
                   {shop.address} ({formatDistance(shop.distanceMeters)})
                 </span>
-              </span>
-              <span className="flex items-center gap-1.5 text-stone-500 shrink-0 tabular-nums">
-                <Clock className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-                {shop.openingTime}–{shop.closingTime}
-              </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5 text-orange-600" />
+                  {shop.openingTime}–{shop.closingTime}
+                </span>
+              </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-2 pt-2 border-t border-stone-100">
-            <a
-              href={`tel:${shop.phone}`}
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:px-4 rounded-xl border border-stone-200 bg-white text-[#111817] text-xs font-semibold hover:bg-stone-50 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
-              <span className="sm:hidden">Call</span>
-              <span className="hidden sm:inline">Call {shop.phone}</span>
-            </a>
-            <a
-              href={buildGoogleMapsDirectionsUrl(
-                shop.latitude,
-                shop.longitude,
-                shop.name
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:px-4 rounded-xl border border-stone-200 bg-white text-[#111817] text-xs font-semibold hover:bg-stone-50 transition-colors"
-            >
-              <Navigation className="w-3.5 h-3.5 text-orange-600 shrink-0" />
-              <span>Directions</span>
-            </a>
-            <a
-              href={buildWhatsAppInquiryUrl(shop.whatsapp, shop.name)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:px-4 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-emerald-600 transition-colors"
-            >
-              <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">Chat</span>
-              <span className="hidden sm:inline">Quick chat</span>
-            </a>
+            <div className="grid grid-cols-3 sm:flex gap-2 shrink-0">
+              <a
+                href={`tel:${shop.phone}`}
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 text-xs font-semibold hover:bg-zinc-50 transition-colors"
+              >
+                <Phone className="w-3.5 h-3.5 text-[#0F6B3E]" />
+                Call
+              </a>
+              <a
+                href={buildGoogleMapsDirectionsUrl(
+                  shop.latitude,
+                  shop.longitude,
+                  shop.name
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 text-xs font-semibold hover:bg-zinc-50 transition-colors"
+              >
+                <Navigation className="w-3.5 h-3.5 text-orange-600" />
+                Directions
+              </a>
+              <a
+                href={buildWhatsAppInquiryUrl(shop.whatsapp, shop.name)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-[#1EBE5D] transition-colors"
+              >
+                <MessageCircle className="w-3.5 h-3.5" />
+                Chat
+              </a>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
-      {/* Catalog + Sticky Desktop Sidebar */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Catalog */}
+      {/* Main Content Grid */}
+      <div className="px-4 sm:px-0 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Menu Catalog */}
         <div className="lg:col-span-8 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-extrabold text-[#111817]">
-                In-store catalog ({visibleProducts.length})
-              </h2>
-              <p className="text-xs text-stone-500">
-                Tap <strong>+ Add</strong> to prepare your WhatsApp order—pay
-                directly.
-              </p>
-            </div>
+            <h2 className="text-lg font-extrabold text-zinc-900">
+              Menu & products ({visibleProducts.length})
+            </h2>
 
-            <div className="inline-flex self-start rounded-xl border border-stone-200 bg-white p-1">
+            <div className="inline-flex self-start rounded-xl bg-[#F4F4F2] p-1">
               {shop.deliversLocally && (
                 <button
                   type="button"
@@ -266,11 +250,11 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                   className={cn(
                     "px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
                     mode === "delivery"
-                      ? "bg-[#15803D] text-white"
-                      : "text-stone-600 hover:text-[#111817]"
+                      ? "bg-[#0F6B3E] text-white shadow-xs"
+                      : "text-zinc-600 hover:text-zinc-900"
                   )}
                 >
-                  Delivery
+                  Home delivery
                 </button>
               )}
               <button
@@ -279,8 +263,8 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 className={cn(
                   "px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
                   mode === "pickup"
-                    ? "bg-[#111817] text-white"
-                    : "text-stone-600 hover:text-[#111817]"
+                    ? "bg-zinc-900 text-white shadow-xs"
+                    : "text-zinc-600 hover:text-zinc-900"
                 )}
               >
                 Store pickup
@@ -288,19 +272,18 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </div>
           </div>
 
-          {/* In-Store Category Tabs */}
           {productCategories.length > 2 && (
-            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
               {productCategories.map((cat) => (
                 <button
                   key={cat}
                   type="button"
                   onClick={() => setActiveProductCat(cat)}
                   className={cn(
-                    "px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer whitespace-nowrap",
+                    "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap",
                     activeProductCat === cat
-                      ? "bg-[#111817] text-white border-[#111817]"
-                      : "bg-white text-stone-600 border-stone-200 hover:border-stone-300"
+                      ? "bg-zinc-900 text-white"
+                      : "bg-[#F4F4F2] text-zinc-600 hover:bg-zinc-200/70"
                   )}
                 >
                   {cat}
@@ -309,15 +292,15 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {visibleProducts.map((product) => {
               const qty = quantities[product.id] ?? 0;
               return (
                 <div
                   key={product.id}
-                  className="rounded-2xl bg-white border border-stone-200/85 p-3 flex gap-3.5 items-center hover:border-stone-300 transition-colors"
+                  className="rounded-2xl bg-white card-elevated border border-zinc-200/60 p-3 flex gap-3.5 items-center"
                 >
-                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-stone-100 shrink-0 border border-black/[0.05]">
+                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-zinc-100 shrink-0">
                     <img
                       src={product.imageUrl}
                       alt={product.name}
@@ -332,17 +315,16 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
 
                   <div className="flex-1 min-w-0 flex flex-col justify-between h-20 py-0.5">
                     <div>
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400">
-                        {product.category}
-                      </p>
-                      <h3 className="font-bold text-[13px] sm:text-sm text-[#111817] truncate">
+                      <h3 className="font-bold text-[13px] sm:text-sm text-zinc-900 truncate">
                         {product.name}
                       </h3>
-                      <p className="text-[11px] text-stone-500">{product.unit}</p>
+                      <p className="text-[11px] text-zinc-500">
+                        {product.unit} · {product.category}
+                      </p>
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm sm:text-base font-extrabold text-[#111817] tabular-nums">
+                      <span className="text-sm sm:text-base font-extrabold text-zinc-900 tabular-nums">
                         ₹{product.price}
                       </span>
 
@@ -350,13 +332,13 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, 1)}
-                          className="inline-flex items-center gap-1 px-3 h-8 rounded-lg border border-emerald-200 bg-emerald-50/80 text-[#15803D] text-xs font-bold hover:bg-[#15803D] hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-emerald-50 text-[#0F6B3E] text-xs font-bold hover:bg-[#0F6B3E] hover:text-white transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-2 rounded-lg bg-[#15803D] text-white px-2 h-8">
+                        <div className="inline-flex items-center gap-2 rounded-lg bg-[#0F6B3E] text-white px-2 h-8">
                           <button
                             type="button"
                             onClick={() => updateQuantity(product.id, -1)}
@@ -386,39 +368,39 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
           </div>
         </div>
 
-        {/* Sticky Desktop Sidebar + Map */}
+        {/* Sticky Sidebar + Embedded Google Map */}
         <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
-          <div className="hidden lg:block rounded-2xl bg-white border border-stone-200/90 p-5 space-y-3.5">
+          <div className="hidden lg:block rounded-2xl bg-white card-elevated border border-zinc-200/70 p-5 space-y-3.5">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-sm text-[#111817]">
+              <h3 className="font-bold text-sm text-zinc-900">
                 WhatsApp Order List
               </h3>
-              <span className="text-[11px] font-semibold text-[#15803D] bg-emerald-50 px-2.5 py-0.5 rounded-full tabular-nums">
+              <span className="text-[11px] font-semibold text-[#0F6B3E] bg-emerald-50 px-2.5 py-0.5 rounded-full tabular-nums">
                 {totalCount} {totalCount === 1 ? "item" : "items"}
               </span>
             </div>
 
             {cartItems.length === 0 ? (
-              <p className="text-xs text-stone-500 leading-relaxed">
-                Add items from the catalog to build a clean order message, or
-                chat directly with {shop.ownerName}.
+              <p className="text-xs text-zinc-500 leading-relaxed">
+                Tap <strong>+ Add</strong> on products to generate an instant
+                WhatsApp order message for {shop.ownerName}.
               </p>
             ) : (
-              <div className="space-y-2 border-t border-stone-100 pt-3">
+              <div className="space-y-2 border-t border-zinc-100 pt-3">
                 {cartItems.map(({ product, quantity }) => (
                   <div
                     key={product.id}
                     className="flex items-center justify-between text-xs"
                   >
-                    <span className="text-stone-700 font-medium">
+                    <span className="text-zinc-700 font-medium">
                       {quantity}× {product.name}
                     </span>
-                    <span className="font-bold text-[#111817] tabular-nums">
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       ₹{product.price * quantity}
                     </span>
                   </div>
                 ))}
-                <div className="border-t border-stone-100 pt-2 flex items-center justify-between text-sm font-extrabold text-[#111817] tabular-nums">
+                <div className="border-t border-zinc-100 pt-2 flex items-center justify-between text-sm font-extrabold text-zinc-900 tabular-nums">
                   <span>Estimated Total</span>
                   <span>₹{totalAmount}</span>
                 </div>
@@ -430,7 +412,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               value={customerNote}
               onChange={(e) => setCustomerNote(e.target.value)}
               placeholder="Optional note (address or pickup time)..."
-              className="w-full h-9 px-3 rounded-xl border border-stone-200 bg-[#FAFAF8] text-xs outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700"
+              className="w-full h-9 px-3 rounded-xl border border-zinc-200 bg-[#F7F7F5] text-xs outline-none focus:bg-white focus:border-[#0F6B3E]"
             />
 
             {cartItems.length > 0 && (
@@ -438,7 +420,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 <button
                   type="button"
                   onClick={() => setShowPreview((v) => !v)}
-                  className="text-[11px] font-semibold text-stone-500 hover:text-[#111817] underline underline-offset-4 cursor-pointer"
+                  className="text-[11px] font-semibold text-zinc-500 hover:text-zinc-900 underline underline-offset-4 cursor-pointer"
                 >
                   {showPreview
                     ? "Hide WhatsApp message preview"
@@ -446,7 +428,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 </button>
 
                 {showPreview && (
-                  <div className="mt-2 rounded-xl bg-[#ECE5DD] p-3 text-[11px] text-stone-800 space-y-1 border border-stone-200 font-mono leading-relaxed">
+                  <div className="mt-2 rounded-xl bg-[#ECE5DD] p-3 text-[11px] text-zinc-800 space-y-1 font-mono leading-relaxed">
                     <p className="font-bold">
                       Hi {shop.name}, I found your shop on NexLo:
                     </p>
@@ -471,20 +453,19 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-emerald-600 transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 h-10 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-[#1EBE5D] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
               {totalCount > 0 ? "Send Order on WhatsApp" : "Chat on WhatsApp"}
             </a>
 
-            <p className="text-[11px] text-center text-stone-400">
+            <p className="text-[11px] text-center text-zinc-400">
               {shop.deliveryNote}
             </p>
           </div>
 
-          {/* Embedded Google Map */}
-          <div className="rounded-2xl bg-white border border-stone-200/90 overflow-hidden">
-            <div className="h-40 bg-stone-100">
+          <div className="rounded-2xl bg-white card-elevated border border-zinc-200/70 overflow-hidden">
+            <div className="h-40 bg-zinc-100">
               <iframe
                 title={`Map for ${shop.name}`}
                 src={embedMapUrl}
@@ -495,10 +476,10 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </div>
             <div className="p-3.5 flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#111817] truncate">
+                <p className="text-xs font-bold text-zinc-900 truncate">
                   {shop.address}
                 </p>
-                <p className="text-[11px] text-stone-500">
+                <p className="text-[11px] text-zinc-500">
                   {shop.area}, {shop.city} · {shop.pincode}
                 </p>
               </div>
@@ -510,7 +491,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-stone-100 text-[#111817] text-xs font-semibold hover:bg-stone-200 transition-colors shrink-0"
+                className="px-3 py-1.5 rounded-lg bg-[#F4F4F2] text-zinc-900 text-xs font-semibold hover:bg-zinc-200 transition-colors shrink-0"
               >
                 Directions
               </a>
@@ -519,7 +500,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         </aside>
       </div>
 
-      {/* Mobile Interactive Order Review Drawer */}
+      {/* Mobile Order Drawer */}
       <AnimatePresence>
         {mobileDrawerOpen && (
           <>
@@ -532,14 +513,14 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="lg:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white border-t border-stone-200 p-5 pb-8 space-y-4 max-h-[82vh] overflow-y-auto"
+              className="lg:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white border-t border-zinc-200 p-5 pb-8 space-y-4 max-h-[82vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="font-bold text-base text-[#111817]">
+                  <h3 className="font-bold text-base text-zinc-900">
                     Review WhatsApp Order
                   </h3>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-xs text-zinc-500">
                     {shop.name} ·{" "}
                     {mode === "delivery" ? "Home delivery" : "Store pickup"}
                   </p>
@@ -547,29 +528,29 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(false)}
-                  className="p-2 rounded-full bg-stone-100 text-stone-600"
+                  className="p-2 rounded-full bg-zinc-100 text-zinc-600"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="divide-y divide-stone-100">
+              <div className="divide-y divide-zinc-100">
                 {cartItems.map(({ product, quantity }) => (
                   <div
                     key={product.id}
                     className="py-2.5 flex items-center justify-between text-sm"
                   >
-                    <span className="font-medium text-stone-800">
+                    <span className="font-medium text-zinc-800">
                       {quantity}× {product.name}
                     </span>
-                    <span className="font-bold text-[#111817] tabular-nums">
+                    <span className="font-bold text-zinc-900 tabular-nums">
                       ₹{product.price * quantity}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center justify-between pt-2 border-t border-stone-200 text-base font-extrabold tabular-nums">
+              <div className="flex items-center justify-between pt-2 border-t border-zinc-200 text-base font-extrabold tabular-nums">
                 <span>Estimated Total</span>
                 <span>₹{totalAmount}</span>
               </div>
@@ -579,14 +560,14 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 value={customerNote}
                 onChange={(e) => setCustomerNote(e.target.value)}
                 placeholder="Optional note (address or pickup time)..."
-                className="w-full h-11 px-3.5 rounded-xl border border-stone-200 bg-[#FAFAF8] text-base outline-none focus:ring-2 focus:ring-emerald-600/20 focus:border-emerald-700"
+                className="w-full h-11 px-3.5 rounded-xl border border-zinc-200 bg-[#F7F7F5] text-base outline-none focus:bg-white focus:border-[#0F6B3E]"
               />
 
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-[#25D366] text-white text-sm font-bold hover:bg-emerald-600 transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 h-12 rounded-xl bg-[#25D366] text-white text-sm font-bold hover:bg-[#1EBE5D] transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
                 Send Order on WhatsApp
@@ -598,7 +579,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
 
       {/* Mobile Sticky WhatsApp Bar */}
       <div className="lg:hidden fixed bottom-[calc(3.75rem+env(safe-area-inset-bottom)+0.5rem)] inset-x-0 z-40 px-4">
-        <div className="rounded-2xl bg-[#111817] text-white p-3 shadow-2xl flex items-center justify-between gap-3 border border-stone-800">
+        <div className="rounded-2xl bg-zinc-900 text-white p-3 shadow-2xl flex items-center justify-between gap-3">
           {totalCount > 0 ? (
             <button
               type="button"
@@ -606,7 +587,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               className="flex items-center gap-2 text-left min-w-0 cursor-pointer"
             >
               <div>
-                <p className="text-[11px] text-stone-300 flex items-center gap-1 tabular-nums">
+                <p className="text-[11px] text-zinc-300 flex items-center gap-1 tabular-nums">
                   {totalCount} {totalCount === 1 ? "item" : "items"} ·{" "}
                   {mode === "delivery" ? "Delivery" : "Pickup"}
                   <ChevronUp className="w-3.5 h-3.5 text-emerald-400" />
@@ -618,7 +599,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </button>
           ) : (
             <div>
-              <p className="text-[11px] text-stone-300">
+              <p className="text-[11px] text-zinc-300">
                 Direct to {shop.ownerName}
               </p>
               <p className="text-sm font-bold">Message on WhatsApp</p>
@@ -629,7 +610,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-emerald-600 transition-colors shrink-0"
+            className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-[#25D366] text-white text-xs font-bold hover:bg-[#1EBE5D] transition-colors shrink-0"
           >
             <MessageCircle className="w-4 h-4" />
             {totalCount > 0 ? "Order on WhatsApp" : "Chat now"}
