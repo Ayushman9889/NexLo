@@ -16,16 +16,19 @@ export function NexLoMark({ className = "w-8 h-8" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="36" height="36" rx="10" fill="#0F6B3E" />
-      {/* Precision ribbon monogram forming geometric 'N' + roof/location vertex */}
+      <defs>
+        <linearGradient id="nexlo-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#16A34A" />
+          <stop offset="100%" stopColor="#14532D" />
+        </linearGradient>
+      </defs>
+      <rect width="36" height="36" rx="10" fill="url(#nexlo-grad)" />
+      {/* Dual architectural planes forming an abstract N + storefront awning */}
       <path
-        d="M10.5 25V12.2C10.5 11.22 11.72 10.76 12.37 11.5L23.63 24.5C24.28 25.24 25.5 24.78 25.5 23.8V11"
-        stroke="#FFFFFF"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M10 25.5V12.5C10 11.4 10.9 10.5 12 10.5H13.4C14.1 10.5 14.75 10.85 15.1 11.45L21 21.5V10.5H26V23.5C26 24.6 25.1 25.5 24 25.5H22.6C21.9 25.5 21.25 25.15 20.9 24.55L15 14.5V25.5H10Z"
+        fill="#FFFFFF"
       />
-      <circle cx="25.5" cy="11" r="2.6" fill="#4ADE80" />
+      <circle cx="23.5" cy="13" r="2.2" fill="#F97316" />
     </svg>
   );
 }
@@ -45,16 +48,16 @@ export function NexLoLogo({
         : "text-[20px]";
 
   return (
-    <div className={cn("inline-flex items-center gap-2.5 select-none", className)}>
+    <div className={cn("inline-flex items-center gap-2 select-none", className)}>
       <NexLoMark className={markSize} />
       <span
         className={cn(
-          "font-extrabold tracking-[-0.045em] leading-none",
+          "font-extrabold tracking-[-0.04em] leading-none",
           textSize,
-          inverted ? "text-white" : "text-zinc-900"
+          inverted ? "text-white" : "text-[#121714]"
         )}
       >
-        nex<span className={inverted ? "text-emerald-400" : "text-[#0F6B3E]"}>lo</span>
+        Nex<span className={inverted ? "text-emerald-400" : "text-[#15803D]"}>Lo</span>
       </span>
     </div>
   );

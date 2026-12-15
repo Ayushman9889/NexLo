@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fafaf7;
   --surface: #ffffff;
-  --surface-subtle: #f7f7f5;
-  --foreground: #18181b;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --emerald: #0f6b3e;
-  --emerald-dark: #0b522f;
+  --surface-subtle: #f3f2ed;
+  --foreground: #121714;
+  --muted: #656b67;
+  --border: #e6e4dd;
+  --emerald: #15803d;
+  --emerald-dark: #14532d;
   --whatsapp: #25d366;
   --saffron: #ea580c;
 }
@@ -27,15 +27,20 @@
   --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
+html,
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  overflow-x: clip;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-tap-highlight-color: transparent;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
   letter-spacing: -0.025em;
 }
@@ -44,17 +49,18 @@ h1, h2, h3, h4 {
   font-variant-numeric: tabular-nums;
 }
 
-.card-elevated {
+.card-surface {
   background: #ffffff;
+  border: 1px solid rgba(18, 23, 20, 0.06);
   box-shadow:
-    0 1px 2px rgba(24, 24, 27, 0.04),
-    0 4px 16px rgba(24, 24, 27, 0.04);
+    0 1px 2px rgba(18, 23, 20, 0.04),
+    0 6px 20px -6px rgba(18, 23, 20, 0.06);
 }
 
-.card-elevated:hover {
+.card-surface:hover {
   box-shadow:
-    0 2px 6px rgba(24, 24, 27, 0.05),
-    0 12px 32px -6px rgba(24, 24, 27, 0.1);
+    0 4px 12px rgba(18, 23, 20, 0.06),
+    0 16px 32px -12px rgba(18, 23, 20, 0.12);
 }
 
 .no-scrollbar::-webkit-scrollbar {

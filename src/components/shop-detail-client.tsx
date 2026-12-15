@@ -97,7 +97,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
   const embedMapUrl = `https://maps.google.com/maps?q=${shop.latitude},${shop.longitude}&z=16&output=embed`;
 
   return (
-    <div className="max-w-[1320px] mx-auto sm:px-6 lg:px-8 pb-28 lg:pb-12">
+    <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 pb-28 lg:pb-12">
       {/* Banner Photo + Overlapping Storefront Sheet */}
       <div className="relative">
         <div className="h-44 sm:h-60 sm:mt-4 sm:rounded-3xl overflow-hidden bg-zinc-100 relative">
@@ -134,7 +134,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         </div>
 
         {/* Overlapping Storefront Info Sheet */}
-        <div className="relative -mt-8 mx-3 sm:mx-6 rounded-2xl bg-white card-elevated border border-zinc-200/70 p-4 sm:p-6 space-y-4">
+        <div className="relative -mt-6 mx-4 sm:mx-6 rounded-2xl bg-white card-surface p-4 sm:p-6 space-y-4">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
@@ -142,8 +142,8 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                   className={cn(
                     "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full",
                     open
-                      ? "bg-emerald-50 text-[#0F6B3E]"
-                      : "bg-zinc-100 text-zinc-500"
+                      ? "bg-emerald-50 text-[#15803D]"
+                      : "bg-[#F3F2ED] text-zinc-500"
                   )}
                 >
                   <span
@@ -158,7 +158,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F7F7F5] text-zinc-700">
                   {shop.deliversLocally ? (
                     <>
-                      <Truck className="w-3 h-3 text-[#0F6B3E]" />
+                      <Truck className="w-3 h-3 text-[#15803D]" />
                       Home delivery
                     </>
                   ) : (
@@ -175,10 +175,10 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 </span>
               </div>
 
-              <h1 className="text-xl sm:text-3xl font-extrabold text-zinc-900 flex items-center gap-2">
+              <h1 className="text-xl sm:text-3xl font-extrabold text-[#121714] flex items-center gap-2">
                 <span>{shop.name}</span>
                 {shop.isVerified && (
-                  <BadgeCheck className="w-5 h-5 text-[#0F6B3E] shrink-0" />
+                  <BadgeCheck className="w-5 h-5 text-[#15803D] shrink-0" />
                 )}
               </h1>
 
@@ -242,7 +242,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               Menu & products ({visibleProducts.length})
             </h2>
 
-            <div className="inline-flex self-start rounded-xl bg-[#F4F4F2] p-1">
+            <div className="inline-flex self-start rounded-xl bg-[#F3F2ED] p-1">
               {shop.deliversLocally && (
                 <button
                   type="button"
@@ -250,8 +250,8 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                   className={cn(
                     "px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
                     mode === "delivery"
-                      ? "bg-[#0F6B3E] text-white shadow-xs"
-                      : "text-zinc-600 hover:text-zinc-900"
+                      ? "bg-[#15803D] text-white shadow-xs"
+                      : "text-[#656B67] hover:text-[#121714]"
                   )}
                 >
                   Home delivery
@@ -263,8 +263,8 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 className={cn(
                   "px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer",
                   mode === "pickup"
-                    ? "bg-zinc-900 text-white shadow-xs"
-                    : "text-zinc-600 hover:text-zinc-900"
+                    ? "bg-[#121714] text-white shadow-xs"
+                    : "text-[#656B67] hover:text-[#121714]"
                 )}
               >
                 Store pickup
@@ -298,7 +298,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               return (
                 <div
                   key={product.id}
-                  className="rounded-2xl bg-white card-elevated border border-zinc-200/60 p-3 flex gap-3.5 items-center"
+                  className="rounded-2xl card-surface p-3 flex gap-3.5 items-center"
                 >
                   <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-zinc-100 shrink-0">
                     <img
@@ -332,13 +332,13 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, 1)}
-                          className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-emerald-50 text-[#0F6B3E] text-xs font-bold hover:bg-[#0F6B3E] hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-emerald-50 text-[#15803D] text-xs font-bold hover:bg-[#15803D] hover:text-white transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-2 rounded-lg bg-[#0F6B3E] text-white px-2 h-8">
+                        <div className="inline-flex items-center gap-2 rounded-lg bg-[#15803D] text-white px-2 h-8">
                           <button
                             type="button"
                             onClick={() => updateQuantity(product.id, -1)}
@@ -370,7 +370,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
 
         {/* Sticky Sidebar + Embedded Google Map */}
         <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
-          <div className="hidden lg:block rounded-2xl bg-white card-elevated border border-zinc-200/70 p-5 space-y-3.5">
+          <div className="hidden lg:block rounded-2xl card-surface p-5 space-y-3.5">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-zinc-900">
                 WhatsApp Order List
@@ -464,7 +464,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white card-elevated border border-zinc-200/70 overflow-hidden">
+          <div className="rounded-2xl card-surface overflow-hidden">
             <div className="h-40 bg-zinc-100">
               <iframe
                 title={`Map for ${shop.name}`}
