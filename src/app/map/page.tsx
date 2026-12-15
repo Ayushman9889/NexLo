@@ -15,6 +15,7 @@ import {
 import { useShopsData } from "@/components/shops-data-context";
 import {
   buildGoogleMapsDirectionsUrl,
+  buildGoogleMapsEmbedUrl,
   buildWhatsAppInquiryUrl,
   formatDistance,
 } from "@/lib/whatsapp";
@@ -33,7 +34,11 @@ export default function MapPage() {
     selectedShop.workingDays
   );
 
-  const embedMapUrl = `https://maps.google.com/maps?q=${selectedShop.latitude},${selectedShop.longitude}&z=16&output=embed`;
+  const embedMapUrl = buildGoogleMapsEmbedUrl(
+    selectedShop.latitude,
+    selectedShop.longitude,
+    selectedShop.name
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4">

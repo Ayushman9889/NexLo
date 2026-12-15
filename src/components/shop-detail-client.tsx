@@ -23,6 +23,7 @@ import {
 import type { CartItem, FulfillmentMode, Shop } from "@/types/nexlo";
 import {
   buildGoogleMapsDirectionsUrl,
+  buildGoogleMapsEmbedUrl,
   buildWhatsAppInquiryUrl,
   buildWhatsAppOrderUrl,
   formatDistance,
@@ -94,7 +95,11 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         })
       : buildWhatsAppInquiryUrl(shop.whatsapp, shop.name);
 
-  const embedMapUrl = `https://maps.google.com/maps?q=${shop.latitude},${shop.longitude}&z=16&output=embed`;
+  const embedMapUrl = buildGoogleMapsEmbedUrl(
+    shop.latitude,
+    shop.longitude,
+    shop.name
+  );
 
   return (
     <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 pb-28 lg:pb-12">

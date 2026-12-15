@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, ArrowRight, Store, ImagePlus } from "lucide-react";
+import { CheckCircle2, ArrowRight, Store, ImagePlus, LocateFixed, MapPin } from "lucide-react";
 import { SHOP_CATEGORIES } from "@/data/mock-shops";
 import { useShopsData } from "@/components/shops-data-context";
 import { Card } from "@/components/ui/card";
@@ -37,6 +37,8 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export default function PartnerRegisterPage() {
   const { refreshShops } = useShopsData();
   const [workingDays, setWorkingDays] = useState<string[]>(DAYS);
+  const [coords, setCoords] = useState<{ lat: number; lng: number } | null>(null);
+  const [locatingPin, setLocatingPin] = useState(false);
   const [coverImageUrl, setCoverImageUrl] = useState<string>("");
   const [uploadingImage, setUploadingImage] = useState(false);
   const [uploadNotice, setUploadNotice] = useState<string | null>(null);
@@ -69,6 +71,24 @@ export default function PartnerRegisterPage() {
   const toggleDay = (day: string) => {
     setWorkingDays((prev) =>
       prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day]
+    );
+  };
+
+  const handlePinCurrentLocation = () => {
+    if (typeof window === "undefined" || !("geolocation" in navigator)) return;
+    setLocatingPin(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setCoords({
+          lat: Number(pos.coords.latitude.toFixed(6)),
+          lng: Number(pos.coords.longitude.toFixed(6)),
+        });
+        setLocatingPin(false);
+      },
+      () => {
+        setLocatingPin(false);
+      },
+      { timeout: 6000 }
     );
   };
 
@@ -110,6 +130,8 @@ export default function PartnerRegisterPage() {
           ...data,
           whatsapp: whatsappNumber,
           workingDays: workingDays.length > 0 ? workingDays : DAYS,
+          latitude: coords?.lat,
+          longitude: coords?.lng,
           coverImage: coverImageUrl || undefined,
         }),
       });
@@ -323,6 +345,27 @@ export default function PartnerRegisterPage() {
                 </p>
               )}
             </div>
+          </div>
+
+          <div className="pt-2 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-[#656B67] flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#15803D] shrink-0" />
+              {coords ? (
+                <span className="font-semibold text-[#121714] tabular-nums">
+                  Pinned GPS: {coords.lat}, {coords.lng}
+                </span>
+              ) : (
+                <span>Pin your exact storefront coordinates for Google Maps</span>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handlePinCurrentLocation}
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 h-9 rounded-xl bg-emerald-50 border border-emerald-200/80 text-[#15803D] text-xs font-semibold hover:bg-emerald-100/70 transition-colors cursor-pointer shrink-0"
+            >
+              <LocateFixed className="w-3.5 h-3.5" />
+              {locatingPin ? "Capturing GPS..." : coords ? "Update GPS Pin" : "Pin Current Location"}
+            </button>
           </div>
         </Card>
 

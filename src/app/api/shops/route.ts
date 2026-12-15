@@ -34,6 +34,8 @@ const createShopSchema = z.object({
   openingTime: z.string().min(1),
   closingTime: z.string().min(1),
   workingDays: z.array(z.string()).min(1),
+  latitude: z.number().min(-90).max(90).optional(),
+  longitude: z.number().min(-180).max(180).optional(),
   coverImage: z.string().optional(),
 });
 
@@ -100,8 +102,8 @@ export async function POST(request: Request) {
         city: data.city,
         pincode: data.pincode,
         distanceMeters: 420,
-        latitude: 12.9716,
-        longitude: 77.6412,
+        latitude: data.latitude ?? 12.9716,
+        longitude: data.longitude ?? 77.6412,
         phone: data.phone,
         whatsapp: data.whatsapp,
         deliversLocally: data.deliversLocally,

@@ -64,6 +64,21 @@ export function buildGoogleMapsDirectionsUrl(
   )}`;
 }
 
+export function buildGoogleMapsEmbedUrl(
+  latitude: number,
+  longitude: number,
+  shopName?: string
+): string {
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  if (apiKey) {
+    const q = shopName
+      ? `${encodeURIComponent(shopName)}@${latitude},${longitude}`
+      : `${latitude},${longitude}`;
+    return `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${q}&zoom=16`;
+  }
+  return `https://maps.google.com/maps?q=${latitude},${longitude}&z=16&output=embed`;
+}
+
 export function formatDistance(meters: number): string {
   if (meters < 1000) return `${meters}m away`;
   return `${(meters / 1000).toFixed(1)} km away`;
