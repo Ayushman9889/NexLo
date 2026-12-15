@@ -1,59 +1,180 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
 import {
   Check,
   Copy,
   ExternalLink,
+  ImagePlus,
+  Megaphone,
   Plus,
   QrCode,
   Sparkles,
   Store,
 } from "lucide-react";
 import { MOCK_SHOPS } from "@/data/mock-shops";
-import type { Product } from "@/types/nexlo";
+import { useShopsData } from "@/components/shops-data-context";
+import type { Product, Shop } from "@/types/nexlo";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
 export default function PartnerDashboardPage() {
-  const shop = MOCK_SHOPS[0];
-  const [products, setProducts] = useState<Product[]>(shop.products);
+  const { refreshShops } = useShopsData();
+  const [shop, setShop] = useState<Shop>(MOCK_SHOPS[0]);
+  const [isDemoFallback, setIsDemoFallback] = useState(true);
+  const [products, setProducts] = useState<Product[]>(MOCK_SHOPS[0].products);
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [unit, setUnit] = useState("");
   const [category, setCategory] = useState("Daily Essentials");
+  const [productImageUrl, setProductImageUrl] = useState("");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [savingProduct, setSavingProduct] = useState(false);
+
+  const [updateTitle, setUpdateTitle] = useState("");
+  const [updateBadge, setUpdateBadge] = useState("Fresh Today");
+  const [postingUpdate, setPostingUpdate] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
-  const shopUrl = `https://nexlo.in/shop/${shop.slug}`;
+  useEffect(() => {
+    fetch("/api/shops?mine=1", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.shop) {
+          setShop(data.shop);
+          setProducts(data.shop.products ?? []);
+          setIsDemoFallback(Boolean(data.isDemoFallback));
+        }
+      })
+      .catch(() => undefined);
+  }, []);
 
-  const handleAddProduct = (e: React.FormEvent) => {
+  const shopUrl =
+    typeof window !== "undefined"
+      ? `${window.location.origin}/shop/${shop.slug}`
+      : `https://nexlo.in/shop/${shop.slug}`;
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    setStatusMessage(null);
+
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage(data.error || "Upload failed");
+      } else {
+        setProductImageUrl(data.url);
+        setStatusMessage("Product image uploaded to Supabase Storage.");
+      }
+    } catch {
+      setStatusMessage("Could not upload image.");
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const handleAddProduct = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !price.trim()) return;
 
-    const newProduct: Product = {
-      id: `p-${Date.now()}`,
-      name: name.trim(),
-      unit: unit.trim() || "1 pc",
-      price: Number(price) || 0,
-      imageUrl: shop.coverImage,
-      category,
-      inStock: true,
-      isFreshToday: true,
-    };
+    setSavingProduct(true);
+    setStatusMessage(null);
 
-    setProducts((prev) => [newProduct, ...prev]);
-    setName("");
-    setPrice("");
-    setUnit("");
+    try {
+      const res = await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          shopId: Number(shop.id) || 1,
+          name: name.trim(),
+          unit: unit.trim() || "1 pc",
+          price: Math.max(0, Math.round(Number(price) || 0)),
+          category,
+          imageUrl: productImageUrl || shop.coverImage,
+          isFreshToday: true,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage(data.error || "Failed to save product");
+        return;
+      }
+
+      setProducts((prev) => [data.product, ...prev]);
+      setName("");
+      setPrice("");
+      setUnit("");
+      setProductImageUrl("");
+      setStatusMessage(`Added "${data.product.name}" to live catalog!`);
+      await refreshShops();
+    } catch {
+      setStatusMessage("Network error while adding product.");
+    } finally {
+      setSavingProduct(false);
+    }
   };
 
-  const toggleStock = (id: string) => {
+  const toggleStock = async (product: Product) => {
+    const nextInStock = !product.inStock;
     setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, inStock: !p.inStock } : p))
+      prev.map((p) => (p.id === product.id ? { ...p, inStock: nextInStock } : p))
     );
+
+    try {
+      await fetch(`/api/products/${product.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ inStock: nextInStock }),
+      });
+      await refreshShops();
+    } catch {
+      // revert on failure
+      setProducts((prev) =>
+        prev.map((p) =>
+          p.id === product.id ? { ...p, inStock: product.inStock } : p
+        )
+      );
+    }
+  };
+
+  const handlePostUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!updateTitle.trim()) return;
+    setPostingUpdate(true);
+    setStatusMessage(null);
+
+    try {
+      const res = await fetch("/api/updates", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          shopId: Number(shop.id) || 1,
+          title: updateTitle.trim(),
+          badge: updateBadge,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setStatusMessage(data.error || "Failed to post update");
+        return;
+      }
+      setUpdateTitle("");
+      setStatusMessage("Published today's fresh counter update!");
+      await refreshShops();
+    } catch {
+      setStatusMessage("Network error while posting update.");
+    } finally {
+      setPostingUpdate(false);
+    }
   };
 
   const handleCopy = () => {
@@ -63,7 +184,7 @@ export default function PartnerDashboardPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-[#15803D] text-white flex items-center justify-center">
@@ -74,24 +195,33 @@ export default function PartnerDashboardPage() {
               {shop.name}
             </h1>
             <p className="text-xs text-[#656B67]">
-              Manage products, stock status, and your counter QR code
+              {isDemoFallback
+                ? "Managing seeded store · Register your own store or sign in to link yours"
+                : "Your connected store · Synced with Supabase Postgres"}
             </p>
           </div>
         </div>
 
         <Link
           href={`/shop/${shop.slug}`}
-          className="inline-flex items-center gap-2 px-4 h-9 rounded-full border border-[#E6E4DD] bg-white text-xs font-semibold text-[#121714] hover:bg-[#F3F2ED] transition-colors"
+          className="inline-flex items-center gap-2 px-4 h-9 rounded-full border border-black/[0.1] bg-white text-xs font-semibold text-[#121714] hover:bg-[#F3F2ED] transition-colors"
         >
           <ExternalLink className="w-3.5 h-3.5 text-[#15803D]" />
           Preview storefront
         </Link>
       </div>
 
+      {statusMessage && (
+        <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-xs font-semibold text-[#15803D]">
+          {statusMessage}
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-8 space-y-5">
-          <Card className="p-5 sm:p-6">
-            <h2 className="font-bold text-base text-[#121714] mb-4 flex items-center gap-2">
+          {/* Quick Add Product */}
+          <Card className="p-5 sm:p-6 space-y-3">
+            <h2 className="font-bold text-base text-[#121714] flex items-center gap-2">
               <Plus className="w-4 h-4 text-[#15803D]" />
               Quick add product
             </h2>
@@ -124,35 +254,102 @@ export default function PartnerDashboardPage() {
                 />
               </div>
               <div className="col-span-2 sm:col-span-3">
-                <Button type="submit" className="w-full h-11">
-                  Add item
+                <Button
+                  type="submit"
+                  disabled={savingProduct}
+                  className="w-full h-11"
+                >
+                  {savingProduct ? "Saving..." : "Add item"}
                 </Button>
               </div>
             </form>
-            <p className="text-xs text-[#656B67] mt-2.5">
-              Tag:{" "}
-              <button
-                type="button"
-                onClick={() =>
-                  setCategory((c) =>
-                    c === "Daily Essentials" ? "Fresh Stock" : "Daily Essentials"
-                  )
-                }
-                className="text-[#15803D] font-semibold underline underline-offset-4 cursor-pointer"
-              >
-                {category}
-              </button>{" "}
-              (tap to toggle)
-            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-[#656B67]">
+              <span>
+                Tag:{" "}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCategory((c) =>
+                      c === "Daily Essentials" ? "Fresh Stock" : "Daily Essentials"
+                    )
+                  }
+                  className="text-[#15803D] font-semibold underline underline-offset-4 cursor-pointer"
+                >
+                  {category}
+                </button>
+              </span>
+
+              <label className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#121714] hover:text-[#15803D] cursor-pointer">
+                <ImagePlus className="w-4 h-4 text-[#15803D]" />
+                <span>
+                  {uploadingPhoto
+                    ? "Uploading photo..."
+                    : productImageUrl
+                      ? "Photo attached"
+                      : "Attach product photo"}
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoUpload}
+                  className="hidden"
+                />
+              </label>
+            </div>
           </Card>
 
+          {/* Post Today's Counter Update */}
+          <Card className="p-5 sm:p-6 space-y-3">
+            <h2 className="font-bold text-base text-[#121714] flex items-center gap-2">
+              <Megaphone className="w-4 h-4 text-orange-600" />
+              Post today’s fresh counter update
+            </h2>
+            <form
+              onSubmit={handlePostUpdate}
+              className="grid grid-cols-1 sm:grid-cols-12 gap-3"
+            >
+              <div className="sm:col-span-7">
+                <Input
+                  placeholder='e.g. "Fresh jalebi & samosas ready till 8 PM!"'
+                  value={updateTitle}
+                  onChange={(e) => setUpdateTitle(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="sm:col-span-3">
+                <select
+                  value={updateBadge}
+                  onChange={(e) => setUpdateBadge(e.target.value)}
+                  className="w-full h-11 rounded-xl border border-black/[0.12] bg-white px-3 text-base sm:text-sm outline-none focus:border-[#15803D]"
+                >
+                  <option value="Fresh Today">Fresh Today</option>
+                  <option value="Fresh Batch">Fresh Batch</option>
+                  <option value="Local Deal">Local Deal</option>
+                  <option value="Free Delivery">Free Delivery</option>
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <Button
+                  type="submit"
+                  variant="saffron"
+                  disabled={postingUpdate}
+                  className="w-full h-11"
+                >
+                  {postingUpdate ? "..." : "Post"}
+                </Button>
+              </div>
+            </form>
+          </Card>
+
+          {/* Live Catalog */}
           <Card className="p-5 sm:p-6 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="font-bold text-base text-[#121714] tabular-nums">
                 Catalog items ({products.length})
               </h2>
               <span className="text-xs text-[#656B67]">
-                Tap status to toggle availability
+                Tap status to toggle stock in DB
               </span>
             </div>
 
@@ -166,7 +363,7 @@ export default function PartnerDashboardPage() {
                     <img
                       src={product.imageUrl}
                       alt={product.name}
-                      className="w-12 h-12 rounded-xl object-cover bg-zinc-100 shrink-0"
+                      className="w-12 h-12 rounded-xl object-cover bg-zinc-100 shrink-0 ring-1 ring-black/[0.05]"
                     />
                     <div className="min-w-0">
                       <p className="font-bold text-sm text-[#121714] truncate flex items-center gap-1.5">
@@ -183,7 +380,7 @@ export default function PartnerDashboardPage() {
 
                   <button
                     type="button"
-                    onClick={() => toggleStock(product.id)}
+                    onClick={() => toggleStock(product)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                       product.inStock
                         ? "bg-emerald-50 text-[#15803D] border border-emerald-200"
@@ -198,6 +395,7 @@ export default function PartnerDashboardPage() {
           </Card>
         </div>
 
+        {/* Shareable QR Code */}
         <div className="lg:col-span-4">
           <Card className="p-6 text-center space-y-4">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#15803D]">
@@ -208,7 +406,7 @@ export default function PartnerDashboardPage() {
               Display at your counter or share on WhatsApp Status
             </h3>
 
-            <div className="p-4 bg-white rounded-2xl border border-[#E6E4DD] inline-block mx-auto">
+            <div className="p-4 bg-white rounded-2xl border border-black/[0.08] inline-block mx-auto">
               <QRCodeSVG
                 value={shopUrl}
                 size={168}

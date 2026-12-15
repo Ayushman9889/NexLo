@@ -3,6 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 import { AuthProvider } from "@/components/auth-context";
+import { ShopsDataProvider } from "@/components/shops-data-context";
 import { SavedShopsProvider } from "@/components/saved-shops-context";
 import { LocationProvider } from "@/components/location-context";
 import { SearchProvider } from "@/components/search-context";
@@ -56,13 +57,15 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-emerald-100 selection:text-emerald-950">
         <PwaRegister />
         <AuthProvider>
-          <LocationProvider>
-            <SearchProvider>
-              <SavedShopsProvider>
-                <AppShell>{children}</AppShell>
-              </SavedShopsProvider>
-            </SearchProvider>
-          </LocationProvider>
+          <ShopsDataProvider>
+            <LocationProvider>
+              <SearchProvider>
+                <SavedShopsProvider>
+                  <AppShell>{children}</AppShell>
+                </SavedShopsProvider>
+              </SearchProvider>
+            </LocationProvider>
+          </ShopsDataProvider>
         </AuthProvider>
       </body>
     </html>

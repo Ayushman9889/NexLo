@@ -3,13 +3,14 @@
 import React from "react";
 import Link from "next/link";
 import { Heart, Compass } from "lucide-react";
-import { MOCK_SHOPS } from "@/data/mock-shops";
+import { useShopsData } from "@/components/shops-data-context";
 import { useSavedShops } from "@/components/saved-shops-context";
 import { ShopCard } from "@/components/shop-card";
 
 export default function SavedShopsPage() {
+  const { shops } = useShopsData();
   const { savedIds } = useSavedShops();
-  const savedShops = MOCK_SHOPS.filter((shop) => savedIds.includes(shop.id));
+  const savedShops = shops.filter((shop) => savedIds.includes(shop.id));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">

@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
   Clock,
 } from "lucide-react";
-import { MOCK_SHOPS } from "@/data/mock-shops";
+import { useShopsData } from "@/components/shops-data-context";
 import {
   buildGoogleMapsDirectionsUrl,
   buildWhatsAppInquiryUrl,
@@ -22,9 +22,10 @@ import { useIsShopOpen } from "@/lib/use-shop-open";
 import { cn } from "@/lib/utils";
 
 export default function MapPage() {
-  const [selectedShopId, setSelectedShopId] = useState(MOCK_SHOPS[0].id);
+  const { shops } = useShopsData();
+  const [selectedShopId, setSelectedShopId] = useState(shops[0]?.id ?? "");
   const selectedShop =
-    MOCK_SHOPS.find((s) => s.id === selectedShopId) ?? MOCK_SHOPS[0];
+    shops.find((s) => s.id === selectedShopId) ?? shops[0];
 
   const open = useIsShopOpen(
     selectedShop.openingTime,
@@ -130,7 +131,7 @@ export default function MapPage() {
         {/* Store List (Zero Negative-Margin Overflow) */}
         <div className="lg:col-span-5 lg:order-1 min-w-0">
           <div className="flex lg:flex-col gap-3 overflow-x-auto no-scrollbar pb-1 lg:max-h-[580px] lg:overflow-y-auto">
-            {MOCK_SHOPS.map((shop) => {
+            {shops.map((shop) => {
               const isSelected = shop.id === selectedShop.id;
               return (
                 <div

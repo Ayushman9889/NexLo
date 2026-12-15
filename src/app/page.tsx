@@ -17,13 +17,10 @@ import {
   Wrench,
   LayoutGrid,
 } from "lucide-react";
-import {
-  DAILY_UPDATES,
-  MOCK_SHOPS,
-  SHOP_CATEGORIES,
-} from "@/data/mock-shops";
+import { SHOP_CATEGORIES } from "@/data/mock-shops";
 import { isShopOpenNow } from "@/lib/whatsapp";
 import { ShopCard } from "@/components/shop-card";
+import { useShopsData } from "@/components/shops-data-context";
 import { useLocationContext } from "@/components/location-context";
 import { useSearchContext } from "@/components/search-context";
 import { Button } from "@/components/ui/button";
@@ -94,6 +91,7 @@ const SHOP_THUMBS: Record<string, string> = {
 };
 
 export default function HomePage() {
+  const { shops, dailyUpdates } = useShopsData();
   const { locationText } = useLocationContext();
   const { query, setQuery } = useSearchContext();
   const [selectedCategory, setSelectedCategory] = useState<ShopCategory>("All");
@@ -102,16 +100,16 @@ export default function HomePage() {
 
   const featuredItems = useMemo(() => {
     return UNIQUE_FEATURED_ITEMS.map(({ shopSlug, productId }) => {
-      const shop = MOCK_SHOPS.find((s) => s.slug === shopSlug);
+      const shop = shops.find((s) => s.slug === shopSlug);
       const product = shop?.products.find((p) => p.id === productId);
       return shop && product ? { shop, product } : null;
     }).filter((x): x is NonNullable<typeof x> => Boolean(x));
-  }, []);
+  }, [shops]);
 
   const filteredShops = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    return MOCK_SHOPS.map((shop) => {
+    return shops.map((shop) => {
       const matchedProduct = q
         ? shop.products.find(
             (p) =>
@@ -148,7 +146,7 @@ export default function HomePage() {
         return true;
       })
       .sort((a, b) => a.shop.distanceMeters - b.shop.distanceMeters);
-  }, [query, selectedCategory, onlyOpen, onlyDelivery]);
+  }, [shops, query, selectedCategory, onlyOpen, onlyDelivery]);
 
   const showShelves =
     !query.trim() &&
@@ -165,7 +163,7 @@ export default function HomePage() {
             <div className="lg:col-span-7 space-y-3 sm:space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold text-[#15803D] shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
-                {MOCK_SHOPS.length} verified shops in {locationText.split(",")[0]}
+                {shops.length} verified shops in {locationText.split(",")[0]}
               </div>
 
               <h1 className="text-[24px] sm:text-4xl lg:text-[44px] font-extrabold text-[#121714] leading-[1.12] tracking-[-0.03em]">
@@ -285,7 +283,7 @@ export default function HomePage() {
             </div>
 
             <div className="flex lg:grid lg:grid-cols-4 gap-3 overflow-x-auto no-scrollbar pb-1">
-              {DAILY_UPDATES.map((update) => (
+              {dailyUpdates.map((update) => (
                 <Link
                   key={update.id}
                   href={`/shop/${update.shopSlug}`}
