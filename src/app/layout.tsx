@@ -7,6 +7,7 @@ import {
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 import { SavedShopsProvider } from "@/components/saved-shops-context";
+import { LocationProvider } from "@/components/location-context";
 import { AppShell } from "@/components/app-shell";
 
 const inter = Inter({
@@ -63,9 +64,11 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-emerald-100 selection:text-emerald-900">
         <PwaRegister />
-        <SavedShopsProvider>
-          <AppShell>{children}</AppShell>
-        </SavedShopsProvider>
+        <LocationProvider>
+          <SavedShopsProvider>
+            <AppShell>{children}</AppShell>
+          </SavedShopsProvider>
+        </LocationProvider>
       </body>
     </html>
   );

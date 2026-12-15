@@ -33,19 +33,18 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="rounded-3xl bg-white border border-slate-200/80 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        {/* Left Photographic Panel */}
-        <div className="md:col-span-5 relative bg-slate-950 min-h-[220px] md:min-h-[540px] flex flex-col justify-between p-7 text-white">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div className="rounded-3xl bg-white border border-stone-200/90 shadow-[0_20px_50px_-20px_rgba(17,24,23,0.12)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div className="md:col-span-5 relative bg-[#111817] min-h-[220px] md:min-h-[540px] flex flex-col justify-between p-7 text-white">
           <img
             src="/images/shop-produce.jpg"
             alt="Fresh neighborhood market"
-            className="absolute inset-0 w-full h-full object-cover opacity-45"
+            className="absolute inset-0 w-full h-full object-cover opacity-40"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-slate-950/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#111817] via-[#111817]/60 to-[#111817]/25" />
 
           <div className="relative z-10 flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center">
+            <div className="w-8 h-8 rounded-lg bg-[#16A34A] flex items-center justify-center">
               <MapPin className="w-4 h-4 text-white" />
             </div>
             <span className="text-lg font-extrabold">NexLo</span>
@@ -53,45 +52,47 @@ export default function SignUpPage() {
 
           <div className="relative z-10 space-y-2">
             <h2 className="text-2xl font-extrabold leading-snug">
-              Shop local. Connect directly.
+              Shop local.{" "}
+              <span className="font-editorial text-emerald-400">
+                Connect directly.
+              </span>
             </h2>
-            <p className="text-xs text-slate-200 leading-relaxed">
+            <p className="text-xs text-stone-300 leading-relaxed">
               Bookmark your regular kirana, bakery, and pharmacy—or register
               your own store in 2 minutes.
             </p>
           </div>
         </div>
 
-        {/* Right Form Panel */}
         <div className="md:col-span-7 p-7 sm:p-12 flex flex-col justify-center">
           <div className="max-w-sm w-full mx-auto space-y-6">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111817]">
                 Create your account
               </h1>
-              <p className="text-sm text-slate-500 mt-1">
+              <p className="text-sm text-stone-500 mt-1">
                 Join NexLo for free
               </p>
             </div>
 
             {createdName ? (
               <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-3">
-                <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
+                <CheckCircle2 className="w-8 h-8 text-[#15803D] mx-auto" />
                 <p className="text-sm font-semibold text-emerald-900">
                   Welcome, {createdName}! Your NexLo account is ready.
                 </p>
                 <Link
                   href="/"
-                  className="inline-block px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold"
+                  className="inline-block px-5 py-2.5 rounded-xl bg-[#15803D] text-white text-xs font-semibold"
                 >
-                  Start Exploring
+                  Start exploring
                 </Link>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Full Name
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    Full name
                   </label>
                   <Input placeholder="Ayushman" {...register("fullName")} />
                   {errors.fullName && (
@@ -102,8 +103,8 @@ export default function SignUpPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Email Address
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    Email address
                   </label>
                   <Input
                     type="email"
@@ -118,7 +119,7 @@ export default function SignUpPage() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
                     Password
                   </label>
                   <Input
@@ -133,17 +134,17 @@ export default function SignUpPage() {
                   )}
                 </div>
 
-                <Button type="submit" size="lg" className="w-full">
-                  Create Account
+                <Button type="submit" size="lg" variant="dark" className="w-full">
+                  Create account
                 </Button>
 
-                <p className="text-center text-xs text-slate-500 pt-2">
+                <p className="text-center text-xs text-stone-500 pt-2">
                   Already have an account?{" "}
                   <Link
                     href="/signin"
-                    className="text-emerald-600 font-bold hover:underline"
+                    className="text-[#15803D] font-bold hover:underline"
                   >
-                    Sign In
+                    Sign in
                   </Link>
                 </p>
               </form>

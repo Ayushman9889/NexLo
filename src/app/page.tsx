@@ -2,11 +2,11 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import {
   MapPin,
   LocateFixed,
   Search,
-  Sparkles,
   Truck,
   Clock,
   Store,
@@ -20,7 +20,8 @@ import {
   LayoutGrid,
   MessageCircle,
   ArrowRight,
-  ShieldCheck,
+  Check,
+  Minus,
 } from "lucide-react";
 import {
   DAILY_UPDATES,
@@ -29,6 +30,7 @@ import {
 } from "@/data/mock-shops";
 import { isShopOpenNow } from "@/lib/whatsapp";
 import { ShopCard } from "@/components/shop-card";
+import { useLocationContext } from "@/components/location-context";
 import { Button } from "@/components/ui/button";
 import type { ShopCategory } from "@/types/nexlo";
 import { cn } from "@/lib/utils";
@@ -46,37 +48,27 @@ const CATEGORY_ICONS: Record<
   Hardware: Wrench,
 };
 
-const QUICK_CHIPS = ["Milk", "Samosa", "Alphonso Mango", "Paracetamol", "USB-C Charger"];
+const QUICK_CHIPS = [
+  "Milk",
+  "Samosa",
+  "Alphonso Mango",
+  "Paracetamol",
+  "USB-C Charger",
+];
+
+const SHOP_THUMBS: Record<string, string> = {
+  "sharma-fresh-bakery": "/images/shop-bakery.jpg",
+  "kisan-mart-fruits-veg": "/images/shop-produce.jpg",
+  "gupta-super-kirana": "/images/shop-kirana.jpg",
+  "arogya-care-pharmacy": "/images/shop-pharmacy.jpg",
+};
 
 export default function HomePage() {
-  const [locationText, setLocationText] = useState("Indiranagar, Bengaluru");
-  const [detecting, setDetecting] = useState(false);
+  const { locationText, detecting, detectLocation } = useLocationContext();
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<ShopCategory>("All");
   const [onlyOpen, setOnlyOpen] = useState(false);
   const [onlyDelivery, setOnlyDelivery] = useState(false);
-
-  const handleDetectLocation = () => {
-    if (!("geolocation" in navigator)) {
-      setLocationText("Indiranagar, Bengaluru");
-      return;
-    }
-    setDetecting(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        setLocationText(
-          `Near ${latitude.toFixed(3)}°, ${longitude.toFixed(3)}°`
-        );
-        setDetecting(false);
-      },
-      () => {
-        setLocationText("Indiranagar, Bengaluru");
-        setDetecting(false);
-      },
-      { timeout: 6000 }
-    );
-  };
 
   const filteredShops = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -121,142 +113,197 @@ export default function HomePage() {
   }, [query, selectedCategory, onlyOpen, onlyDelivery]);
 
   return (
-    <div className="space-y-12">
-      {/* Full-Bleed Modern Photographic Hero */}
-      <section className="relative overflow-hidden bg-slate-950">
-        <img
-          src="/images/hero-market.jpg"
-          alt="Local neighborhood market street"
-          className="absolute inset-0 w-full h-full object-cover opacity-55"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/75 to-slate-950/45" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-emerald-300 text-xs font-semibold">
-              <ShieldCheck className="w-4 h-4" />
-              0% Commission · Direct WhatsApp & Call Ordering
+    <div className="space-y-16 sm:space-y-20 pb-12">
+      {/* Editorial Asymmetric Hero */}
+      <section className="relative overflow-hidden border-b border-stone-200/70 bg-gradient-to-b from-[#F4F3EE] to-[#FAFAF8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Editorial Copy & Unified Search */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
+              <span className="w-2 h-2 rounded-full bg-[#15803D]" />
+              Zero-commission local discovery · {locationText}
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
-              Your neighborhood shops,{" "}
-              <span className="text-emerald-400">one WhatsApp away.</span>
+            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#111817] leading-[1.08] tracking-[-0.03em]">
+              Your neighborhood shops, <br className="hidden sm:block" />
+              now{" "}
+              <span className="font-editorial text-[#15803D] text-[1.12em]">
+                one message away.
+              </span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
-              Skip inflated app prices. Browse real products from nearby
-              kiranas, bakeries, pharmacies, and hardware stores—get local
-              delivery or pick up on your way.
+            <p className="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed">
+              See what nearby kiranas, bakeries, pharmacies, and repair shops
+              actually have in stock—and order straight on WhatsApp or call with
+              zero app markups.
             </p>
-          </div>
 
-          {/* Unified Floating Search Bar */}
-          <div className="mt-8 max-w-4xl rounded-2xl bg-white p-2 shadow-2xl border border-white/20 grid grid-cols-1 md:grid-cols-12 gap-2">
-            <div className="md:col-span-4 flex items-center gap-2 px-3 h-12 rounded-xl bg-slate-50 border border-slate-200/70">
-              <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
-              <input
-                type="text"
-                value={locationText}
-                onChange={(e) => setLocationText(e.target.value)}
-                aria-label="Your location"
-                className="w-full bg-transparent text-sm font-semibold text-slate-900 outline-none"
-              />
-              <button
-                type="button"
-                onClick={handleDetectLocation}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 transition-colors shrink-0 cursor-pointer"
-              >
-                <LocateFixed className="w-3.5 h-3.5" />
-                {detecting ? "..." : "Detect"}
-              </button>
-            </div>
+            {/* Elevated Unified Search Pill */}
+            <div className="max-w-2xl rounded-2xl bg-white border border-stone-200/90 p-2 shadow-[0_14px_38px_-14px_rgba(17,24,23,0.14)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <div className="flex-1 flex items-center gap-2.5 px-3 h-11">
+                <Search className="w-4 h-4 text-stone-400 shrink-0" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder='Search "milk", "samosa", "paracetamol", or a shop...'
+                  className="w-full bg-transparent text-sm text-[#111817] placeholder:text-stone-400 outline-none"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery("")}
+                    aria-label="Clear search"
+                    className="text-stone-400 hover:text-stone-700 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
 
-            <div className="md:col-span-8 flex items-center gap-2 px-3.5 h-12 rounded-xl bg-white focus-within:ring-2 focus-within:ring-emerald-500/20">
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder='Search shops or items (e.g. "milk", "cake", "dawai", "charger")...'
-                className="w-full bg-transparent text-sm text-slate-900 placeholder:text-slate-400 outline-none"
-              />
-              {query && (
+              <div className="flex items-center gap-2 pl-2 sm:border-l border-stone-100">
                 <button
                   type="button"
-                  onClick={() => setQuery("")}
-                  aria-label="Clear search"
-                  className="text-slate-400 hover:text-slate-700 cursor-pointer"
+                  onClick={detectLocation}
+                  className="inline-flex items-center gap-1.5 px-3 h-10 rounded-xl bg-stone-100 hover:bg-stone-200/70 text-stone-700 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                 >
-                  <X className="w-4 h-4" />
+                  <LocateFixed className="w-3.5 h-3.5 text-[#15803D]" />
+                  {detecting ? "Locating..." : "Use GPS"}
                 </button>
-              )}
+                <a
+                  href="#nearby-shops"
+                  className="inline-flex items-center justify-center px-5 h-10 rounded-xl bg-[#111817] text-white text-xs font-semibold hover:bg-stone-800 transition-colors shrink-0"
+                >
+                  Explore
+                </a>
+              </div>
+            </div>
+
+            {/* Quick Search Links */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-stone-500">
+              <span className="font-medium text-stone-400">Popular:</span>
+              {QUICK_CHIPS.map((chip) => (
+                <button
+                  key={chip}
+                  type="button"
+                  onClick={() => setQuery(chip)}
+                  className="underline decoration-stone-300 underline-offset-4 hover:text-[#15803D] hover:decoration-[#15803D] transition-colors cursor-pointer font-medium"
+                >
+                  {chip}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Quick Search Chips */}
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-            <span className="text-slate-300 font-medium">Popular nearby:</span>
-            {QUICK_CHIPS.map((chip) => (
-              <button
-                key={chip}
-                type="button"
-                onClick={() => setQuery(chip)}
-                className="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors cursor-pointer font-medium"
-              >
-                {chip}
-              </button>
-            ))}
+          {/* Right Column: Composed Bento Showcase */}
+          <div className="lg:col-span-5 relative hidden sm:block">
+            <div className="grid grid-cols-12 gap-3 h-[390px]">
+              <div className="col-span-7 rounded-2xl overflow-hidden border border-black/[0.06] shadow-sm">
+                <img
+                  src="/images/hero-market.jpg"
+                  alt="Neighborhood market street"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="col-span-5 grid grid-rows-2 gap-3">
+                <div className="rounded-2xl overflow-hidden border border-black/[0.06] shadow-sm">
+                  <img
+                    src="/images/shop-bakery.jpg"
+                    alt="Local bakery counter"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="rounded-2xl overflow-hidden border border-black/[0.06] shadow-sm">
+                  <img
+                    src="/images/products/dairy-eggs.jpg"
+                    alt="Fresh morning milk and eggs"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Floating Live Order Preview Card */}
+            <div className="absolute -bottom-5 -left-4 right-12 rounded-2xl bg-white/95 backdrop-blur-xl border border-stone-200/90 p-3.5 shadow-[0_18px_40px_-14px_rgba(17,24,23,0.18)] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-xl bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center shrink-0">
+                  <MessageCircle className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-[#111817] truncate">
+                    Order sent to Gupta Super Kirana
+                  </p>
+                  <p className="text-[11px] text-stone-500 truncate tabular-nums">
+                    2× Amul Milk, 1× Atta · ₹301 · Local delivery in 20m
+                  </p>
+                </div>
+              </div>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#15803D] text-[10px] font-bold shrink-0">
+                ₹0 Fee
+              </span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Visual Category Strip */}
-        <section className="flex items-center gap-3 overflow-x-auto no-scrollbar pb-1">
-          {SHOP_CATEGORIES.map((category) => {
-            const Icon = CATEGORY_ICONS[category];
-            const active = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                onClick={() => setSelectedCategory(category)}
-                className={cn(
-                  "flex items-center gap-2.5 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap border transition-all cursor-pointer shrink-0",
-                  active
-                    ? "bg-slate-900 text-white border-slate-900 shadow-sm"
-                    : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                )}
-              >
-                <Icon
+      {/* Main Discovery Container */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        {/* Animated Category Bar */}
+        <section className="border-b border-stone-200/80 pb-4">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            {SHOP_CATEGORIES.map((category) => {
+              const Icon = CATEGORY_ICONS[category];
+              const active = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setSelectedCategory(category)}
                   className={cn(
-                    "w-4 h-4",
-                    active ? "text-emerald-400" : "text-emerald-600"
+                    "relative flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0",
+                    active
+                      ? "text-white font-semibold"
+                      : "text-stone-600 hover:text-[#111817] hover:bg-stone-100"
                   )}
-                />
-                <span>{category}</span>
-              </button>
-            );
-          })}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="activeCategoryPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 rounded-full bg-[#111817]"
+                    />
+                  )}
+                  <Icon
+                    className={cn(
+                      "w-4 h-4 relative z-10",
+                      active ? "text-emerald-400" : "text-stone-500"
+                    )}
+                  />
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </div>
         </section>
 
-        {/* Today's Fresh Stock & Local Deals */}
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div>
-                <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
-                  Today’s Fresh Stock & Local Deals
-                </h2>
-                <p className="text-xs text-slate-500">
-                  Real-time updates posted by shopkeepers near {locationText}
-                </p>
-              </div>
+        {/* Fresh Today Editorial Strip */}
+        <section className="space-y-5">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-orange-600">
+                Live From Counters Nearby
+              </p>
+              <h2 className="text-2xl font-extrabold text-[#111817] mt-1">
+                Fresh stock & today’s specials
+              </h2>
             </div>
+            <Link
+              href="/map"
+              className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-[#15803D] transition-colors"
+            >
+              See all on map
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -264,44 +311,44 @@ export default function HomePage() {
               <Link
                 key={update.id}
                 href={`/shop/${update.shopSlug}`}
-                className="group rounded-2xl bg-white border border-slate-200/80 p-4 hover:shadow-md hover:border-orange-300 transition-all flex flex-col justify-between gap-3"
+                className="group rounded-2xl bg-white border border-stone-200/80 p-4 hover:border-stone-300 hover:shadow-md transition-all flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-orange-50 text-orange-700 border border-orange-200">
-                      <span className="w-1.5 h-1.5 rounded-full bg-orange-500 animate-pulse" />
-                      {update.badge}
+                <div className="flex items-start gap-3">
+                  <img
+                    src={SHOP_THUMBS[update.shopSlug] ?? "/images/shop-kirana.jpg"}
+                    alt={update.shopName}
+                    className="w-12 h-12 rounded-xl object-cover shrink-0 border border-black/[0.05]"
+                  />
+                  <div className="min-w-0">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-orange-700">
+                      {update.badge} · {update.timeAgo}
                     </span>
-                    <span className="text-[11px] font-medium text-slate-400">
-                      {update.timeAgo}
-                    </span>
+                    <h3 className="text-sm font-bold text-[#111817] truncate mt-0.5">
+                      {update.shopName}
+                    </h3>
+                    <p className="text-[11px] text-stone-400">{update.area}</p>
                   </div>
-                  <p className="text-sm font-bold text-slate-900 leading-snug group-hover:text-emerald-700 transition-colors">
-                    {update.title}
-                  </p>
                 </div>
 
-                <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-emerald-700">
-                  <span>
-                    {update.shopName} · {update.area}
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                </div>
+                <p className="text-xs text-stone-600 leading-relaxed line-clamp-2 group-hover:text-[#111817] transition-colors">
+                  {update.title}
+                </p>
               </Link>
             ))}
           </div>
         </section>
 
         {/* Nearby Shops Grid */}
-        <section className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+        <section id="nearby-shops" className="space-y-6 scroll-mt-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                Nearby Local Shops ({filteredShops.length})
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-500">
-                Sorted by distance from {locationText}
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
+                Neighborhood Directory
               </p>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111817] mt-1 tabular-nums">
+                {filteredShops.length} local{" "}
+                {filteredShops.length === 1 ? "shop" : "shops"} near you
+              </h2>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -309,49 +356,49 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setOnlyOpen((v) => !v)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer",
                   onlyOpen
-                    ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
-                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                    ? "bg-[#15803D] border-[#15803D] text-white"
+                    : "bg-white border-stone-200 text-stone-700 hover:border-stone-300"
                 )}
               >
                 <Clock className="w-3.5 h-3.5" />
-                Open Now
+                Open now
               </button>
 
               <button
                 type="button"
                 onClick={() => setOnlyDelivery((v) => !v)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer",
+                  "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border transition-all cursor-pointer",
                   onlyDelivery
-                    ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
-                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"
+                    ? "bg-[#15803D] border-[#15803D] text-white"
+                    : "bg-white border-stone-200 text-stone-700 hover:border-stone-300"
                 )}
               >
                 <Truck className="w-3.5 h-3.5" />
-                Home Delivery
+                Home delivery
               </button>
 
               <Link
                 href="/map"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-800 hover:bg-slate-50 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold border border-stone-200 bg-white text-[#111817] hover:border-stone-300 transition-colors"
               >
-                <MapPin className="w-3.5 h-3.5 text-emerald-600" />
-                Open Google Map
+                <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
+                Map view
               </Link>
             </div>
           </div>
 
           {filteredShops.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center space-y-3">
-              <Store className="w-10 h-10 text-slate-400 mx-auto" />
-              <h3 className="font-bold text-lg text-slate-900">
+            <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-12 text-center space-y-3">
+              <Store className="w-10 h-10 text-stone-400 mx-auto" />
+              <h3 className="font-bold text-lg text-[#111817]">
                 No matching shops found
               </h3>
-              <p className="text-sm text-slate-500 max-w-md mx-auto">
-                Try clearing your filters or searching everyday items like milk,
-                bread, paracetamol, or charger.
+              <p className="text-sm text-stone-500 max-w-md mx-auto">
+                Try clearing your filters or searching everyday essentials like
+                milk, bread, paracetamol, or charger.
               </p>
               <Button
                 variant="outline"
@@ -362,7 +409,7 @@ export default function HomePage() {
                   setOnlyDelivery(false);
                 }}
               >
-                Reset All Filters
+                Reset filters
               </Button>
             </div>
           ) : (
@@ -378,85 +425,102 @@ export default function HomePage() {
           )}
         </section>
 
-        {/* How NexLo Works — Editorial Bento Section */}
-        <section className="rounded-3xl bg-white border border-slate-200/80 p-6 sm:p-10 shadow-xs space-y-8">
+        {/* Refined Editorial Comparison: Local Shops vs 5-Minute Dark Stores */}
+        <section className="rounded-3xl bg-white border border-stone-200/80 p-6 sm:p-10 space-y-8">
           <div className="max-w-2xl space-y-2">
-            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600">
-              How NexLo Works
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
-              Real neighborhood shopping, without middlemen or extra fees
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
+              Why NexLo Exists
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111817]">
+              Neighborhood trust,{" "}
+              <span className="font-editorial text-[#15803D] text-[1.08em]">
+                without dark-store markups.
+              </span>
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              {
-                step: "01",
-                icon: Search,
-                title: "Find Nearby Stock",
-                desc: "Search by product or store category to see which local shop has what you need right now.",
-              },
-              {
-                step: "02",
-                icon: MessageCircle,
-                title: "Order on WhatsApp or Call",
-                desc: "Tap + on items to build a clean order list and send it straight to the shopkeeper's WhatsApp.",
-              },
-              {
-                step: "03",
-                icon: Truck,
-                title: "Local Delivery or Pickup",
-                desc: "Get it delivered by the shop's staff or swing by using Google Maps directions—pay the shop directly.",
-              },
-            ].map(({ step, icon: Icon, title, desc }) => (
-              <div
-                key={step}
-                className="rounded-2xl bg-slate-50 border border-slate-200/60 p-6 space-y-3"
-              >
-                <div className="flex items-center justify-between">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="text-2xl font-extrabold text-slate-200">
-                    {step}
-                  </span>
-                </div>
-                <h3 className="font-bold text-base text-slate-900">{title}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {/* 5-Minute Delivery Apps */}
+            <div className="rounded-2xl bg-[#FAFAF8] border border-stone-200/80 p-6 space-y-4">
+              <h3 className="font-bold text-base text-stone-500">
+                Typical 5-Minute Dark-Store Apps
+              </h3>
+              <ul className="space-y-3 text-sm text-stone-500">
+                {[
+                  "Handling fees, surge pricing & small-cart penalties",
+                  "Generic warehouse stock—no local bakery or repair shops",
+                  "25–30% commission squeezed out of small merchants",
+                  "No way to ask the shopkeeper a quick question",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Minus className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* NexLo Local Shops */}
+            <div className="rounded-2xl bg-emerald-50/50 border border-emerald-200/80 p-6 space-y-4">
+              <h3 className="font-bold text-base text-[#111817]">
+                Local Shops on NexLo
+              </h3>
+              <ul className="space-y-3 text-sm text-[#111817] font-medium">
+                {[
+                  "0% commission & zero convenience fees—pay MRP directly",
+                  "Discover bakeries, hardware, pharmacies & mobile repair nearby",
+                  "Order via WhatsApp or call in 10 seconds with a pre-filled list",
+                  "Choose home delivery or skip-the-line pickup via Google Maps",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
-        {/* Shopkeeper CTA Banner */}
-        <section className="rounded-3xl bg-slate-900 text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">
-              For Local Shop Owners
+        {/* Refined Shopkeeper Callout */}
+        <section className="rounded-3xl bg-[#111817] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-7 p-7 sm:p-12 space-y-5">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-400">
+              For Shop Owners
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold">
-              Own a neighborhood shop? Go online in 2 minutes.
+            <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight">
+              Run a local store? Keep your customers{" "}
+              <span className="font-editorial text-emerald-400 text-[1.1em]">
+                and your margins.
+              </span>
             </h2>
-            <p className="text-sm text-slate-300">
-              Showcase your products, get a free QR code for your counter, and
-              receive customer orders directly on WhatsApp with 0% commission.
+            <p className="text-sm sm:text-base text-stone-300 max-w-xl leading-relaxed">
+              Upload your product photos in minutes, get a printable counter QR
+              code, and receive structured orders directly on your WhatsApp.
             </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/partner/register"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#16A34A] text-white text-sm font-semibold hover:bg-[#15803D] transition-colors"
+              >
+                Register your shop free
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/partner"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-white/15 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+              >
+                How it works
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3 shrink-0">
-            <Link
-              href="/partner/register"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition-colors"
-            >
-              List Your Shop Free
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/partner"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition-colors"
-            >
-              Learn More
-            </Link>
+
+          <div className="lg:col-span-5 h-64 lg:h-full min-h-[260px]">
+            <img
+              src="/images/shop-produce.jpg"
+              alt="Fresh local produce store"
+              className="w-full h-full object-cover"
+            />
           </div>
         </section>
       </div>

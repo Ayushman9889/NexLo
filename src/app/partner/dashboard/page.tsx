@@ -15,7 +15,6 @@ import {
 import { MOCK_SHOPS } from "@/data/mock-shops";
 import type { Product } from "@/types/nexlo";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -64,38 +63,38 @@ export default function PartnerDashboardPage() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-emerald text-white flex items-center justify-center">
-            <Store className="w-6 h-6" />
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-xl bg-[#15803D] text-white flex items-center justify-center">
+            <Store className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-extrabold text-foreground">
-              {shop.name} — Dashboard
-            </h1>
-            <p className="text-sm text-muted">
-              Manage your products in seconds and share your shop QR code.
+            <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
+              Store Dashboard
             </p>
+            <h1 className="text-2xl font-extrabold text-[#111817]">
+              {shop.name}
+            </h1>
           </div>
         </div>
 
         <Link
           href={`/shop/${shop.slug}`}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border bg-surface text-sm font-semibold hover:bg-slate-50 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-200 bg-white text-xs font-semibold text-[#111817] hover:bg-stone-50 transition-colors"
         >
-          <ExternalLink className="w-4 h-4 text-emerald" />
-          Preview Customer View
+          <ExternalLink className="w-3.5 h-3.5 text-[#15803D]" />
+          Preview customer storefront
         </Link>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Quick Add Product + Catalog */}
+        {/* Quick Add + Catalog */}
         <div className="lg:col-span-8 space-y-6">
           <Card className="p-6">
-            <h2 className="font-bold text-lg text-foreground mb-4 flex items-center gap-2">
-              <Plus className="w-5 h-5 text-emerald" />
-              Quick Add Product
+            <h2 className="font-bold text-base text-[#111817] mb-4 flex items-center gap-2">
+              <Plus className="w-4 h-4 text-[#15803D]" />
+              Quick add product
             </h2>
             <form
               onSubmit={handleAddProduct}
@@ -127,12 +126,12 @@ export default function PartnerDashboardPage() {
               </div>
               <div className="sm:col-span-3">
                 <Button type="submit" className="w-full h-11">
-                  Add Item
+                  Add item
                 </Button>
               </div>
             </form>
-            <p className="text-xs text-muted mt-2">
-              Category:{" "}
+            <p className="text-xs text-stone-500 mt-2.5">
+              Tag:{" "}
               <button
                 type="button"
                 onClick={() =>
@@ -140,42 +139,44 @@ export default function PartnerDashboardPage() {
                     c === "Daily Essentials" ? "Fresh Stock" : "Daily Essentials"
                   )
                 }
-                className="text-emerald font-semibold underline cursor-pointer"
+                className="text-[#15803D] font-semibold underline underline-offset-4 cursor-pointer"
               >
                 {category}
               </button>{" "}
-              (tap to switch)
+              (tap to toggle)
             </p>
           </Card>
 
           <Card className="p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-bold text-lg text-foreground">
-                Your Catalog ({products.length})
+              <h2 className="font-bold text-base text-[#111817] tabular-nums">
+                Catalog items ({products.length})
               </h2>
-              <Badge variant="emerald">Tap status to toggle stock</Badge>
+              <span className="text-xs text-stone-500">
+                Tap status to toggle availability
+              </span>
             </div>
 
-            <div className="divide-y divide-slate-100">
+            <div className="divide-y divide-stone-100">
               {products.map((product) => (
                 <div
                   key={product.id}
-                  className="py-3 flex items-center justify-between gap-4"
+                  className="py-3.5 flex items-center justify-between gap-4"
                 >
-                  <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <img
                       src={product.imageUrl}
                       alt={product.name}
-                      className="w-12 h-12 rounded-xl object-cover bg-slate-50 shrink-0"
+                      className="w-12 h-12 rounded-xl object-cover bg-stone-100 shrink-0 border border-black/[0.05]"
                     />
                     <div className="min-w-0">
-                      <p className="font-bold text-sm text-foreground truncate flex items-center gap-1.5">
+                      <p className="font-bold text-sm text-[#111817] truncate flex items-center gap-1.5">
                         {product.name}
                         {product.isFreshToday && (
-                          <Sparkles className="w-3.5 h-3.5 text-saffron shrink-0" />
+                          <Sparkles className="w-3.5 h-3.5 text-orange-600 shrink-0" />
                         )}
                       </p>
-                      <p className="text-xs text-muted">
+                      <p className="text-xs text-stone-500 tabular-nums">
                         {product.unit} · ₹{product.price}
                       </p>
                     </div>
@@ -186,11 +187,11 @@ export default function PartnerDashboardPage() {
                     onClick={() => toggleStock(product.id)}
                     className={`px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
                       product.inStock
-                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                        ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                         : "bg-red-50 text-red-700 border border-red-200"
                     }`}
                   >
-                    {product.inStock ? "In Stock" : "Out of Stock"}
+                    {product.inStock ? "In stock" : "Out of stock"}
                   </button>
                 </div>
               ))}
@@ -199,26 +200,26 @@ export default function PartnerDashboardPage() {
         </div>
 
         {/* Shareable QR Code */}
-        <div className="lg:col-span-4 space-y-4">
+        <div className="lg:col-span-4">
           <Card className="p-6 text-center space-y-4">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald uppercase tracking-wide">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#15803D] uppercase tracking-wider">
               <QrCode className="w-4 h-4" />
-              Your Shop QR Code
+              Printable Shop QR
             </div>
-            <h3 className="font-bold text-base text-foreground">
-              Print for your counter or share on WhatsApp Status
+            <h3 className="font-bold text-base text-[#111817]">
+              Display at your counter or share on WhatsApp Status
             </h3>
 
-            <div className="p-4 bg-white rounded-2xl border border-border inline-block mx-auto">
+            <div className="p-4 bg-white rounded-2xl border border-stone-200 inline-block mx-auto">
               <QRCodeSVG
                 value={shopUrl}
                 size={168}
-                fgColor="#0F172A"
+                fgColor="#111817"
                 bgColor="#FFFFFF"
               />
             </div>
 
-            <p className="text-xs text-muted break-all">{shopUrl}</p>
+            <p className="text-xs text-stone-500 break-all">{shopUrl}</p>
 
             <Button
               type="button"
@@ -228,13 +229,13 @@ export default function PartnerDashboardPage() {
             >
               {copied ? (
                 <>
-                  <Check className="w-4 h-4 text-emerald" />
-                  Link Copied!
+                  <Check className="w-4 h-4 text-[#15803D]" />
+                  Copied link
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" />
-                  Copy Shop Link
+                  Copy shop link
                 </>
               )}
             </Button>
