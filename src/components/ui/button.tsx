@@ -7,18 +7,18 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-emerald text-white hover:bg-emerald-dark shadow-sm",
-        whatsapp: "bg-whatsapp text-white hover:bg-emerald shadow-sm",
-        saffron: "bg-saffron text-white hover:opacity-90 shadow-sm",
-        dark: "bg-foreground text-white hover:bg-slate-800 shadow-sm",
+        default: "bg-emerald-700 text-white hover:bg-emerald-800 shadow-xs",
+        whatsapp: "bg-[#25D366] text-white hover:bg-emerald-600 shadow-xs",
+        saffron: "bg-orange-600 text-white hover:bg-orange-700 shadow-xs",
+        dark: "bg-[#111817] text-white hover:bg-stone-800 shadow-xs",
         outline:
-          "border border-border bg-surface text-foreground hover:bg-slate-50",
-        ghost: "text-foreground hover:bg-slate-100",
+          "border border-stone-200 bg-white text-[#111817] hover:bg-stone-50",
+        ghost: "text-[#111817] hover:bg-stone-100",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-8 rounded-lg px-3 text-xs",
-        lg: "h-12 rounded-xl px-6 text-base",
+        lg: "h-12 rounded-xl px-6 text-sm",
         icon: "h-10 w-10",
       },
     },

@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Inter,
+  Plus_Jakarta_Sans,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { PwaRegister } from "@/components/pwa-register";
 import { SavedShopsProvider } from "@/components/saved-shops-context";
@@ -15,13 +19,20 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "NexLo — Discover & Order from Local Shops Near You",
+    default: "NexLo — Local Shops, Direct on WhatsApp",
     template: "%s | NexLo",
   },
   description:
-    "Support your neighborhood shops. Browse local products, check live stock & delivery options, and order directly on WhatsApp or call—zero commissions.",
+    "Discover neighborhood stores near you, browse real products, and order directly via WhatsApp or call—zero commissions, zero middlemen.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -34,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#16A34A",
+  themeColor: "#15803D",
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
@@ -48,9 +59,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${inter.variable} ${jakarta.variable} ${instrument.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-emerald-100 selection:text-emerald-900">
         <PwaRegister />
         <SavedShopsProvider>
           <AppShell>{children}</AppShell>
