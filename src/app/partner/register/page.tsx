@@ -158,7 +158,7 @@ export default function PartnerRegisterPage() {
             </label>
             <select
               {...register("category")}
-              className="w-full h-11 rounded-xl border border-[#E6E4DD] bg-white px-3.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-[#15803D]/15 focus:border-[#15803D]"
+              className="w-full h-11 rounded-xl border border-black/[0.12] bg-white px-3.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-[#15803D]/15 focus:border-[#15803D]"
             >
               {SHOP_CATEGORIES.filter((c) => c !== "All").map((cat) => (
                 <option key={cat} value={cat}>

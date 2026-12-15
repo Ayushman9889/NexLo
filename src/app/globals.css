@@ -5,8 +5,9 @@
   --surface: #ffffff;
   --surface-subtle: #f3f2ed;
   --foreground: #121714;
+  --body: #4a504c;
   --muted: #656b67;
-  --border: #e6e4dd;
+  --border: #e4e2da;
   --emerald: #15803d;
   --emerald-dark: #14532d;
   --whatsapp: #25d366;
@@ -51,16 +52,21 @@ h4 {
 
 .card-surface {
   background: #ffffff;
-  border: 1px solid rgba(18, 23, 20, 0.06);
+  border: 1px solid rgba(18, 23, 20, 0.08);
   box-shadow:
     0 1px 2px rgba(18, 23, 20, 0.04),
-    0 6px 20px -6px rgba(18, 23, 20, 0.06);
+    0 6px 20px -8px rgba(18, 23, 20, 0.06);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
 .card-surface:hover {
+  border-color: rgba(18, 23, 20, 0.15);
   box-shadow:
     0 4px 12px rgba(18, 23, 20, 0.06),
-    0 16px 32px -12px rgba(18, 23, 20, 0.12);
+    0 16px 32px -12px rgba(18, 23, 20, 0.11);
 }
 
 .no-scrollbar::-webkit-scrollbar {

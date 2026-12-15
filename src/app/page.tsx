@@ -41,7 +41,7 @@ const CATEGORY_META: Record<
   All: {
     label: "All",
     icon: LayoutGrid,
-    tint: "bg-zinc-100 text-zinc-800",
+    tint: "bg-[#F3F2ED] text-[#121714]",
   },
   "Kirana & Grocery": {
     label: "Kirana",
@@ -78,12 +78,12 @@ const CATEGORY_META: Record<
 const QUICK_CHIPS = ["Milk", "Samosa", "Mango", "Paracetamol", "Charger"];
 
 const UNIQUE_FEATURED_ITEMS = [
-  { shopSlug: "gupta-super-kirana", productId: "p-101" }, // dairy-eggs.jpg
-  { shopSlug: "sharma-fresh-bakery", productId: "p-201" }, // bread-samosa.jpg
-  { shopSlug: "sharma-fresh-bakery", productId: "p-203" }, // cake-cookies.jpg
-  { shopSlug: "gupta-super-kirana", productId: "p-102" }, // staples-dal.jpg
-  { shopSlug: "kisan-mart-fruits-veg", productId: "p-401" }, // shop-produce.jpg
-  { shopSlug: "arogya-care-pharmacy", productId: "p-301" }, // medical-kit.jpg
+  { shopSlug: "gupta-super-kirana", productId: "p-101" },
+  { shopSlug: "sharma-fresh-bakery", productId: "p-201" },
+  { shopSlug: "sharma-fresh-bakery", productId: "p-203" },
+  { shopSlug: "gupta-super-kirana", productId: "p-102" },
+  { shopSlug: "kisan-mart-fruits-veg", productId: "p-401" },
+  { shopSlug: "arogya-care-pharmacy", productId: "p-301" },
 ];
 
 const SHOP_THUMBS: Record<string, string> = {
@@ -158,27 +158,27 @@ export default function HomePage() {
 
   return (
     <div className="space-y-6 sm:space-y-8 pb-6">
-      {/* Warm Editorial Hero Band */}
+      {/* Editorial Hero Band */}
       {showShelves && (
-        <section className="border-b border-black/[0.06] bg-gradient-to-br from-[#EEF3EC] via-[#FAFAF7] to-[#FCF3E8]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+        <section className="border-b border-black/[0.07] bg-gradient-to-br from-[#EEF3EC] via-[#FAFAF7] to-[#FCF3E8]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.06] text-[11px] font-semibold text-[#15803D] shadow-2xs">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[11px] font-semibold text-[#15803D] shadow-2xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
                 {MOCK_SHOPS.length} verified shops in {locationText.split(",")[0]}
               </div>
 
-              <h1 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-[#121714] leading-[1.12]">
+              <h1 className="text-[24px] sm:text-4xl lg:text-[44px] font-extrabold text-[#121714] leading-[1.12] tracking-[-0.03em]">
                 Shop direct from local stores around you.
               </h1>
 
-              <p className="text-xs sm:text-base text-[#656B67] max-w-xl leading-relaxed">
+              <p className="text-[13px] sm:text-base text-[#4A504C] max-w-xl leading-relaxed">
                 Skip 5-minute app fees and inflated markups. Browse real
-                neighborhood stock and order on WhatsApp or call.
+                neighborhood stock and order directly via WhatsApp or call.
               </p>
 
-              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-                <span className="text-[11px] font-medium text-[#656B67] shrink-0 mr-1">
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+                <span className="text-[11px] font-semibold text-[#656B67] shrink-0 mr-1">
                   Popular:
                 </span>
                 {QUICK_CHIPS.map((chip) => (
@@ -186,7 +186,7 @@ export default function HomePage() {
                     key={chip}
                     type="button"
                     onClick={() => setQuery(chip)}
-                    className="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-xs font-medium text-[#121714] hover:border-[#15803D] hover:text-[#15803D] transition-colors cursor-pointer shrink-0"
+                    className="px-3 py-1 rounded-full bg-white border border-black/[0.09] text-xs font-medium text-[#121714] hover:border-[#15803D] hover:text-[#15803D] transition-colors cursor-pointer shrink-0 shadow-2xs"
                   >
                     {chip}
                   </button>
@@ -194,26 +194,27 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Clean Single Composed Frame on Desktop */}
+            {/* Desktop Showcase Frame */}
             <div className="hidden lg:block lg:col-span-5">
-              <div className="rounded-2xl overflow-hidden card-surface relative aspect-[16/10]">
+              <div className="rounded-[20px] overflow-hidden card-surface relative aspect-[16/10]">
                 <img
                   src="/images/hero-market.jpg"
                   alt="Local neighborhood storefronts"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 via-black/45 to-transparent text-white flex items-center justify-between gap-3">
+                <span className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/[0.06] rounded-[20px]" />
+                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/50 to-transparent text-white flex items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold">
                       Direct WhatsApp & Store Pickup
                     </p>
-                    <p className="text-[11px] text-white/80">
+                    <p className="text-[11px] text-white/85">
                       0% commission · Pay shopkeeper directly
                     </p>
                   </div>
                   <a
                     href="#nearby-stores"
-                    className="px-3 py-1.5 rounded-lg bg-white text-[#121714] text-xs font-bold shrink-0 hover:bg-zinc-100 transition-colors"
+                    className="px-3.5 py-1.5 rounded-lg bg-white text-[#121714] text-xs font-bold shrink-0 hover:bg-zinc-100 transition-colors shadow-xs"
                   >
                     Explore
                   </a>
@@ -225,7 +226,7 @@ export default function HomePage() {
       )}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
-        {/* Clean Category Tile Strip (Zero Overflow) */}
+        {/* Category Tile Strip */}
         <section aria-label="Shop categories">
           <div className="flex items-start gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-1">
             {SHOP_CATEGORIES.map((category) => {
@@ -237,14 +238,17 @@ export default function HomePage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer group min-w-[60px]"
+                  className="flex flex-col items-center gap-1.5 shrink-0 cursor-pointer group min-w-[62px]"
                 >
                   <div
                     className={cn(
                       "w-12 h-12 rounded-2xl flex items-center justify-center transition-all",
                       active
                         ? "bg-[#121714] text-white shadow-sm scale-[1.04]"
-                        : cn(meta.tint, "group-hover:scale-[1.04]")
+                        : cn(
+                            meta.tint,
+                            "ring-1 ring-inset ring-black/[0.06] group-hover:scale-[1.04]"
+                          )
                     )}
                   >
                     <Icon className="w-5 h-5" />
@@ -265,7 +269,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Fresh Stock Shelf (Unique Shop Photos) */}
+        {/* Fresh Stock Shelf */}
         {showShelves && (
           <section className="space-y-3">
             <div className="flex items-center justify-between gap-2">
@@ -285,26 +289,26 @@ export default function HomePage() {
                 <Link
                   key={update.id}
                   href={`/shop/${update.shopSlug}`}
-                  className="w-[260px] sm:w-[280px] lg:w-auto shrink-0 rounded-2xl bg-white card-surface p-3 flex items-center gap-3 group"
+                  className="w-[264px] sm:w-[280px] lg:w-auto shrink-0 rounded-2xl card-surface p-3 flex items-center gap-3 group"
                 >
                   <img
                     src={SHOP_THUMBS[update.shopSlug] ?? "/images/shop-kirana.jpg"}
                     alt={update.shopName}
-                    className="w-12 h-12 rounded-xl object-cover shrink-0"
+                    className="w-12 h-12 rounded-xl object-cover shrink-0 ring-1 ring-black/[0.06]"
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 truncate">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className="px-1.5 py-0.5 rounded bg-orange-50 text-[10px] font-bold uppercase tracking-wider text-orange-700 truncate">
                         {update.badge}
                       </span>
                       <span className="text-[10px] text-zinc-400 tabular-nums shrink-0">
                         {update.timeAgo}
                       </span>
                     </div>
-                    <p className="text-xs font-semibold text-[#121714] line-clamp-1 mt-0.5 group-hover:text-[#15803D] transition-colors">
+                    <p className="text-xs font-semibold text-[#121714] line-clamp-1 mt-1 group-hover:text-[#15803D] transition-colors">
                       {update.title}
                     </p>
-                    <p className="text-[11px] text-[#656B67] truncate">
+                    <p className="text-[11px] text-[#656B67] truncate mt-0.5">
                       {update.shopName}
                     </p>
                   </div>
@@ -326,17 +330,17 @@ export default function HomePage() {
                 <Link
                   key={product.id}
                   href={`/shop/${shop.slug}`}
-                  className="w-[156px] sm:w-[178px] shrink-0 rounded-2xl card-surface p-2.5 flex flex-col justify-between gap-2.5 group"
+                  className="w-[162px] sm:w-[184px] shrink-0 rounded-2xl card-surface p-3 flex flex-col justify-between gap-2.5 group"
                 >
                   <div>
-                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100 mb-2">
+                    <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100 mb-2 ring-1 ring-black/[0.05]">
                       <img
                         src={product.imageUrl}
                         alt={product.name}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       {product.isFreshToday && (
-                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-orange-600 text-white text-[9px] font-bold">
+                        <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-orange-600 text-white text-[9px] font-bold shadow-2xs">
                           Fresh
                         </span>
                       )}
@@ -349,16 +353,16 @@ export default function HomePage() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1">
+                  <div className="flex items-center justify-between pt-1 border-t border-black/[0.05]">
                     <div className="min-w-0 pr-1">
-                      <span className="text-sm font-extrabold text-[#121714] tabular-nums">
+                      <span className="text-[15px] font-extrabold text-[#121714] tabular-nums">
                         ₹{product.price}
                       </span>
                       <p className="text-[10px] text-[#656B67] truncate">
                         {shop.name}
                       </p>
                     </div>
-                    <span className="w-7 h-7 rounded-lg bg-emerald-50 text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
+                    <span className="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-[#15803D] group-hover:bg-[#15803D] group-hover:text-white flex items-center justify-center shrink-0 transition-colors">
                       <Plus className="w-4 h-4" />
                     </span>
                   </div>
@@ -390,7 +394,7 @@ export default function HomePage() {
                   "inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0",
                   onlyOpen
                     ? "bg-[#121714] border-[#121714] text-white"
-                    : "bg-white border-[#E6E4DD] text-[#121714] hover:border-zinc-400"
+                    : "bg-white border-black/[0.1] text-[#121714] hover:border-black/25"
                 )}
               >
                 <Clock className="w-3.5 h-3.5" />
@@ -404,7 +408,7 @@ export default function HomePage() {
                   "inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0",
                   onlyDelivery
                     ? "bg-[#121714] border-[#121714] text-white"
-                    : "bg-white border-[#E6E4DD] text-[#121714] hover:border-zinc-400"
+                    : "bg-white border-black/[0.1] text-[#121714] hover:border-black/25"
                 )}
               >
                 <Truck className="w-3.5 h-3.5" />
@@ -413,7 +417,7 @@ export default function HomePage() {
 
               <Link
                 href="/map"
-                className="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full text-xs font-semibold border border-[#E6E4DD] bg-white text-[#121714] hover:border-zinc-400 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full text-xs font-semibold border border-black/[0.1] bg-white text-[#121714] hover:border-black/25 transition-colors whitespace-nowrap shrink-0"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
                 Map
@@ -422,7 +426,7 @@ export default function HomePage() {
           </div>
 
           {filteredShops.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[#D6D3CB] bg-white p-10 text-center space-y-3">
+            <div className="rounded-2xl border border-dashed border-black/15 bg-white p-10 text-center space-y-3">
               <Store className="w-9 h-9 text-zinc-400 mx-auto" />
               <h3 className="font-bold text-base text-[#121714]">
                 No matching shops found
@@ -458,17 +462,17 @@ export default function HomePage() {
         </section>
 
         {/* Partner Invitation Strip */}
-        <section className="rounded-2xl bg-white card-surface p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section className="rounded-2xl card-surface p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-l-4 border-l-[#15803D]">
           <div className="space-y-1">
             <h2 className="text-base sm:text-lg font-extrabold text-[#121714]">
               Own a neighborhood shop?
             </h2>
-            <p className="text-xs sm:text-sm text-[#656B67]">
+            <p className="text-xs sm:text-sm text-[#4A504C]">
               Put your catalog online in 2 minutes, print a counter QR code, and
               receive WhatsApp orders with 0% commission.
             </p>
           </div>
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
             <Link
               href="/partner/register"
               className="inline-flex items-center justify-center gap-1.5 px-4 h-10 rounded-xl bg-[#15803D] text-white text-xs font-semibold hover:bg-[#14532D] transition-colors"
@@ -478,7 +482,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/partner"
-              className="inline-flex items-center justify-center px-4 h-10 rounded-xl border border-[#E6E4DD] bg-[#FAFAF7] text-[#121714] text-xs font-semibold hover:bg-[#F3F2ED] transition-colors"
+              className="inline-flex items-center justify-center px-4 h-10 rounded-xl border border-black/[0.1] bg-[#FAFAF7] text-[#121714] text-xs font-semibold hover:bg-[#F3F2ED] transition-colors"
             >
               Learn more
             </Link>

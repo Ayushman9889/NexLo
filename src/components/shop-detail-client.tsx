@@ -134,7 +134,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         </div>
 
         {/* Overlapping Storefront Info Sheet */}
-        <div className="relative -mt-6 mx-4 sm:mx-6 rounded-2xl bg-white card-surface p-4 sm:p-6 space-y-4">
+        <div className="relative -mt-6 mx-3 sm:mx-6 rounded-2xl card-surface p-4 sm:p-6 space-y-4">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
@@ -182,13 +182,13 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 )}
               </h1>
 
-              <p className="text-xs sm:text-sm text-zinc-500">
+              <p className="text-xs sm:text-sm text-[#4A504C]">
                 {shop.category} · {shop.tagline}
               </p>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500 pt-1 tabular-nums">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#656B67] pt-1 tabular-nums">
                 <span className="inline-flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#0F6B3E]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
                   {shop.address} ({formatDistance(shop.distanceMeters)})
                 </span>
                 <span className="inline-flex items-center gap-1">
@@ -201,9 +201,9 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             <div className="grid grid-cols-3 sm:flex gap-2 shrink-0">
               <a
                 href={`tel:${shop.phone}`}
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 text-xs font-semibold hover:bg-zinc-50 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-black/[0.1] bg-white text-[#121714] text-xs font-semibold hover:bg-[#F3F2ED] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#0F6B3E]" />
+                <Phone className="w-3.5 h-3.5 text-[#15803D]" />
                 Call
               </a>
               <a
@@ -214,7 +214,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-zinc-200 bg-white text-zinc-900 text-xs font-semibold hover:bg-zinc-50 transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-xl border border-black/[0.1] bg-white text-[#121714] text-xs font-semibold hover:bg-[#F3F2ED] transition-colors"
               >
                 <Navigation className="w-3.5 h-3.5 text-orange-600" />
                 Directions
@@ -300,7 +300,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                   key={product.id}
                   className="rounded-2xl card-surface p-3 flex gap-3.5 items-center"
                 >
-                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-zinc-100 shrink-0">
+                  <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-zinc-100 shrink-0 ring-1 ring-black/[0.06]">
                     <img
                       src={product.imageUrl}
                       alt={product.name}
@@ -315,16 +315,16 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
 
                   <div className="flex-1 min-w-0 flex flex-col justify-between h-20 py-0.5">
                     <div>
-                      <h3 className="font-bold text-[13px] sm:text-sm text-zinc-900 truncate">
+                      <h3 className="font-bold text-[13px] sm:text-sm text-[#121714] truncate">
                         {product.name}
                       </h3>
-                      <p className="text-[11px] text-zinc-500">
+                      <p className="text-[11px] text-[#656B67]">
                         {product.unit} · {product.category}
                       </p>
                     </div>
 
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-sm sm:text-base font-extrabold text-zinc-900 tabular-nums">
+                      <span className="text-sm sm:text-base font-extrabold text-[#121714] tabular-nums">
                         ₹{product.price}
                       </span>
 
@@ -332,7 +332,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, 1)}
-                          className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-emerald-50 text-[#15803D] text-xs font-bold hover:bg-[#15803D] hover:text-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1 px-3 h-8 rounded-lg bg-emerald-50 border border-emerald-200/70 text-[#15803D] text-xs font-bold hover:bg-[#15803D] hover:text-white transition-colors cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           Add
