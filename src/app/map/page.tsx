@@ -35,7 +35,7 @@ export default function MapPage() {
   const embedMapUrl = `https://maps.google.com/maps?q=${selectedShop.latitude},${selectedShop.longitude}&z=16&output=embed`;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-5 sm:space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-4 sm:space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">

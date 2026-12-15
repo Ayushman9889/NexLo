@@ -12,7 +12,7 @@ export default function SavedShopsPage() {
   const savedShops = MOCK_SHOPS.filter((shop) => savedIds.includes(shop.id));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-5">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
           Your Bookmarks

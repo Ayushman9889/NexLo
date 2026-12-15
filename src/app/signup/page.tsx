@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2, MapPin } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { NexLoLogo } from "@/components/nexlo-logo";
 
 const signUpSchema = z.object({
   fullName: z.string().min(2, "Full name is required"),
@@ -33,9 +34,9 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-      <div className="rounded-3xl bg-white border border-stone-200/90 shadow-[0_20px_50px_-20px_rgba(17,24,23,0.12)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
-        <div className="md:col-span-5 relative bg-[#111817] min-h-[220px] md:min-h-[540px] flex flex-col justify-between p-7 text-white">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      <div className="rounded-3xl bg-white border border-stone-200/90 shadow-[0_18px_44px_-18px_rgba(17,24,23,0.12)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div className="md:col-span-5 relative bg-[#111817] min-h-[180px] md:min-h-[480px] flex flex-col justify-between p-6 text-white">
           <img
             src="/images/shop-produce.jpg"
             alt="Fresh neighborhood market"
@@ -43,15 +44,12 @@ export default function SignUpPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#111817] via-[#111817]/60 to-[#111817]/25" />
 
-          <div className="relative z-10 flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#16A34A] flex items-center justify-center">
-              <MapPin className="w-4 h-4 text-white" />
-            </div>
-            <span className="text-lg font-extrabold">NexLo</span>
+          <div className="relative z-10">
+            <NexLoLogo size="sm" inverted />
           </div>
 
-          <div className="relative z-10 space-y-2">
-            <h2 className="text-2xl font-extrabold leading-snug">
+          <div className="relative z-10 space-y-1.5">
+            <h2 className="text-xl sm:text-2xl font-extrabold leading-snug">
               Shop local.{" "}
               <span className="font-editorial text-emerald-400">
                 Connect directly.
@@ -64,13 +62,13 @@ export default function SignUpPage() {
           </div>
         </div>
 
-        <div className="md:col-span-7 p-7 sm:p-12 flex flex-col justify-center">
-          <div className="max-w-sm w-full mx-auto space-y-6">
+        <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+          <div className="max-w-sm w-full mx-auto space-y-5">
             <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#111817]">
+              <h1 className="text-2xl font-extrabold text-[#111817]">
                 Create your account
               </h1>
-              <p className="text-sm text-stone-500 mt-1">
+              <p className="text-xs sm:text-sm text-stone-500 mt-1">
                 Join NexLo for free
               </p>
             </div>
@@ -94,7 +92,11 @@ export default function SignUpPage() {
                   <label className="block text-xs font-semibold text-stone-700 mb-1.5">
                     Full name
                   </label>
-                  <Input placeholder="Ayushman" {...register("fullName")} />
+                  <Input
+                    autoComplete="name"
+                    placeholder="Ayushman"
+                    {...register("fullName")}
+                  />
                   {errors.fullName && (
                     <p className="text-xs text-red-600 mt-1">
                       {errors.fullName.message}
@@ -108,6 +110,7 @@ export default function SignUpPage() {
                   </label>
                   <Input
                     type="email"
+                    autoComplete="email"
                     placeholder="you@example.com"
                     {...register("email")}
                   />
@@ -124,6 +127,7 @@ export default function SignUpPage() {
                   </label>
                   <Input
                     type="password"
+                    autoComplete="new-password"
                     placeholder="At least 6 characters"
                     {...register("password")}
                   />
@@ -138,7 +142,7 @@ export default function SignUpPage() {
                   Create account
                 </Button>
 
-                <p className="text-center text-xs text-stone-500 pt-2">
+                <p className="text-center text-xs text-stone-500 pt-1">
                   Already have an account?{" "}
                   <Link
                     href="/signin"

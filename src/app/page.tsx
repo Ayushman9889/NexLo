@@ -22,6 +22,7 @@ import {
   ArrowRight,
   Check,
   Minus,
+  BadgeCheck,
 } from "lucide-react";
 import {
   DAILY_UPDATES,
@@ -48,10 +49,20 @@ const CATEGORY_ICONS: Record<
   Hardware: Wrench,
 };
 
+const SHORT_LABELS: Record<ShopCategory, string> = {
+  All: "All Shops",
+  "Kirana & Grocery": "Kirana",
+  "Bakery & Sweets": "Bakery",
+  Pharmacy: "Pharmacy",
+  "Fruits & Veg": "Fruits & Veg",
+  "Electronics & Repair": "Electronics",
+  Hardware: "Hardware",
+};
+
 const QUICK_CHIPS = [
   "Milk",
   "Samosa",
-  "Alphonso Mango",
+  "Mango",
   "Paracetamol",
   "USB-C Charger",
 ];
@@ -113,85 +124,90 @@ export default function HomePage() {
   }, [query, selectedCategory, onlyOpen, onlyDelivery]);
 
   return (
-    <div className="space-y-12 sm:space-y-16 lg:space-y-20 pb-10">
-      {/* Editorial Asymmetric Hero */}
-      <section className="relative overflow-hidden border-b border-stone-200/70 bg-gradient-to-b from-[#F4F3EE] to-[#FAFAF8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Editorial Copy & Unified Search */}
-          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-            <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
+    <div className="space-y-6 sm:space-y-9 pb-6">
+      {/* Compact, High-Purpose Editorial Hero */}
+      <section className="border-b border-stone-200/75 bg-gradient-to-b from-[#F4F3EE] to-[#FAFAF8]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          {/* Left: Tight Headline + Instant Search */}
+          <div className="lg:col-span-7 space-y-4">
+            <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#15803D]" />
               <span className="truncate">
-                Zero-commission local discovery · {locationText}
+                {MOCK_SHOPS.length} verified stores near {locationText}
               </span>
             </div>
 
-            <h1 className="text-[32px] sm:text-5xl lg:text-[56px] font-extrabold text-[#111817] leading-[1.08] tracking-[-0.03em]">
-              Your neighborhood shops, <br className="hidden sm:block" />
-              now{" "}
+            <h1 className="text-[28px] sm:text-4xl lg:text-[46px] font-extrabold text-[#111817] leading-[1.09] tracking-[-0.03em]">
+              Local shops around you,{" "}
               <span className="font-editorial text-[#15803D] text-[1.12em]">
-                one message away.
+                one WhatsApp away.
               </span>
             </h1>
 
-            <p className="text-[15px] sm:text-lg text-stone-600 max-w-xl leading-relaxed">
-              See what nearby kiranas, bakeries, pharmacies, and repair shops
-              actually have in stock—and order straight on WhatsApp or call with
-              zero app markups.
+            <p className="text-[13px] sm:text-[15px] text-stone-600 max-w-xl leading-relaxed">
+              Browse real stock from neighborhood kiranas, bakeries, pharmacies,
+              and repair shops—order direct with zero commissions or app markups.
             </p>
 
-            {/* Mobile + Desktop Ergonomic Search Pill */}
-            <div className="max-w-2xl rounded-2xl bg-white border border-stone-200/90 p-2 shadow-[0_14px_38px_-14px_rgba(17,24,23,0.14)] flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-              <div className="flex-1 flex items-center gap-2.5 px-3 h-11">
+            {/* Tight Unified Search Bar */}
+            <div className="max-w-2xl rounded-2xl bg-white border border-stone-200/90 p-1.5 shadow-[0_10px_28px_-12px_rgba(17,24,23,0.12)] flex items-center gap-1.5">
+              <div className="flex-1 flex items-center gap-2 px-2.5 h-10 min-w-0">
                 <Search className="w-4 h-4 text-stone-400 shrink-0" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder='Search "milk", "samosa", "charger", or shop...'
-                  className="w-full bg-transparent text-base sm:text-sm text-[#111817] placeholder:text-stone-400 outline-none"
+                  placeholder='Search "milk", "samosa", "charger"...'
+                  className="w-full bg-transparent text-base sm:text-sm text-[#111817] placeholder:text-stone-400 outline-none min-w-0"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="p-1 text-stone-400 hover:text-stone-700 cursor-pointer"
+                    className="p-1 text-stone-400 hover:text-stone-700 cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-2 sm:flex items-center gap-2 sm:pl-2 sm:border-l border-t sm:border-t-0 pt-2 sm:pt-0 border-stone-100">
-                <button
-                  type="button"
-                  onClick={detectLocation}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 h-10 rounded-xl bg-stone-100 hover:bg-stone-200/70 text-stone-700 text-xs font-semibold transition-colors cursor-pointer shrink-0"
-                >
-                  <LocateFixed className="w-3.5 h-3.5 text-[#15803D]" />
+              <button
+                type="button"
+                onClick={detectLocation}
+                aria-label="Detect GPS location"
+                className="inline-flex items-center justify-center gap-1.5 px-3 h-10 rounded-xl bg-stone-100 hover:bg-stone-200/70 text-stone-700 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+              >
+                <LocateFixed className="w-3.5 h-3.5 text-[#15803D]" />
+                <span className="hidden sm:inline">
                   {detecting ? "Locating..." : "Use GPS"}
-                </button>
-                <a
-                  href="#nearby-shops"
-                  className="inline-flex items-center justify-center px-5 h-10 rounded-xl bg-[#111817] text-white text-xs font-semibold hover:bg-stone-800 transition-colors shrink-0"
-                >
-                  Explore
-                </a>
-              </div>
+                </span>
+              </button>
+
+              <a
+                href="#nearby-shops"
+                className="inline-flex items-center justify-center px-4 sm:px-5 h-10 rounded-xl bg-[#111817] text-white text-xs font-semibold hover:bg-stone-800 transition-colors shrink-0"
+              >
+                Find
+              </a>
             </div>
 
-            {/* Quick Search Chips (Easy Tap Targets) */}
-            <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-              <span className="text-xs font-medium text-stone-400 shrink-0">
-                Popular:
+            {/* Popular Chips */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+              <span className="text-[11px] font-medium text-stone-400 shrink-0 mr-1">
+                Try:
               </span>
               {QUICK_CHIPS.map((chip) => (
                 <button
                   key={chip}
                   type="button"
                   onClick={() => setQuery(chip)}
-                  className="px-3 py-1.5 rounded-full bg-white/80 border border-stone-200/80 text-xs font-medium text-stone-600 hover:border-[#15803D] hover:text-[#15803D] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                  className={cn(
+                    "px-2.5 py-1 rounded-full border text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0",
+                    query.toLowerCase() === chip.toLowerCase()
+                      ? "bg-[#15803D] border-[#15803D] text-white"
+                      : "bg-white/90 border-stone-200/80 text-stone-600 hover:border-[#15803D] hover:text-[#15803D]"
+                  )}
                 >
                   {chip}
                 </button>
@@ -199,198 +215,164 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Mobile Compact Visual Preview (Visible <640px) */}
-          <div className="sm:hidden space-y-3">
-            <div className="grid grid-cols-12 gap-2.5 h-36">
-              <div className="col-span-7 rounded-2xl overflow-hidden border border-black/[0.06]">
-                <img
-                  src="/images/hero-market.jpg"
-                  alt="Neighborhood market street"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="col-span-5 rounded-2xl overflow-hidden border border-black/[0.06]">
-                <img
-                  src="/images/shop-bakery.jpg"
-                  alt="Local bakery counter"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </div>
-            <div className="rounded-2xl bg-white border border-stone-200/90 p-3 flex items-center justify-between gap-3 shadow-xs">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-4 h-4" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#111817] truncate">
-                    Gupta Super Kirana · WhatsApp Order
-                  </p>
-                  <p className="text-[11px] text-stone-500 truncate tabular-nums">
-                    2× Milk, 1× Atta · ₹301 · 20m delivery
-                  </p>
-                </div>
-              </div>
-              <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#15803D] text-[10px] font-bold shrink-0">
-                ₹0 Fee
-              </span>
-            </div>
-          </div>
-
-          {/* Desktop & Tablet Bento Showcase */}
-          <div className="lg:col-span-5 relative hidden sm:block">
-            <div className="grid grid-cols-12 gap-3 h-[360px] lg:h-[395px]">
-              <div className="col-span-7 rounded-2xl overflow-hidden border border-black/[0.06] shadow-xs">
-                <img
-                  src="/images/hero-market.jpg"
-                  alt="Neighborhood market street"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="col-span-5 grid grid-rows-2 gap-3">
-                <div className="rounded-2xl overflow-hidden border border-black/[0.06] shadow-xs">
+          {/* Right Column (Desktop): Clean Framed Neighborhood Spotlight Card */}
+          <div className="hidden lg:block lg:col-span-5">
+            <div className="rounded-2xl bg-white border border-stone-200/90 p-3 shadow-[0_14px_34px_-16px_rgba(17,24,23,0.14)] space-y-3">
+              <div className="grid grid-cols-12 gap-2.5 h-52">
+                <div className="col-span-7 rounded-xl overflow-hidden bg-stone-100 relative">
                   <img
-                    src="/images/shop-bakery.jpg"
-                    alt="Local bakery counter"
+                    src="/images/hero-market.jpg"
+                    alt="Neighborhood market street"
                     className="w-full h-full object-cover"
                   />
+                  <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/65 backdrop-blur-xs text-[10px] font-semibold text-white">
+                    Indiranagar Market
+                  </span>
                 </div>
-                <div className="rounded-2xl overflow-hidden border border-black/[0.06] shadow-xs">
-                  <img
-                    src="/images/products/dairy-eggs.jpg"
-                    alt="Fresh morning milk and eggs"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="col-span-5 grid grid-rows-2 gap-2.5">
+                  <div className="rounded-xl overflow-hidden bg-stone-100">
+                    <img
+                      src="/images/shop-bakery.jpg"
+                      alt="Local bakery counter"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="rounded-xl overflow-hidden bg-stone-100">
+                    <img
+                      src="/images/products/dairy-eggs.jpg"
+                      alt="Fresh dairy and eggs"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Floating Live Order Preview Card */}
-            <div className="absolute -bottom-5 left-2 right-10 lg:-left-4 lg:right-12 rounded-2xl bg-white/95 backdrop-blur-xl border border-stone-200/90 p-3.5 shadow-[0_18px_40px_-14px_rgba(17,24,23,0.18)] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-10 h-10 rounded-xl bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-5 h-5" />
+              <div className="rounded-xl bg-[#FAFAF8] border border-stone-200/70 px-3.5 py-2.5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-8 h-8 rounded-lg bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center shrink-0">
+                    <MessageCircle className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold text-[#111817] truncate flex items-center gap-1">
+                      Gupta Super Kirana
+                      <BadgeCheck className="w-3.5 h-3.5 text-[#15803D] shrink-0" />
+                    </p>
+                    <p className="text-[11px] text-stone-500 truncate tabular-nums">
+                      2× Milk, 1× Atta · ₹301 sent on WhatsApp
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#111817] truncate">
-                    Order sent to Gupta Super Kirana
-                  </p>
-                  <p className="text-[11px] text-stone-500 truncate tabular-nums">
-                    2× Amul Milk, 1× Atta · ₹301 · Local delivery in 20m
-                  </p>
-                </div>
+                <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-[#15803D] text-[10px] font-bold shrink-0">
+                  0% Fee
+                </span>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-[#15803D] text-[10px] font-bold shrink-0">
-                ₹0 Fee
-              </span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Main Discovery Container */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
-        {/* Edge-to-Edge Animated Category Bar */}
-        <section className="border-b border-stone-200/80 pb-4">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
-            {SHOP_CATEGORIES.map((category) => {
-              const Icon = CATEGORY_ICONS[category];
-              const active = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setSelectedCategory(category)}
+      {/* Airbnb-Style Sticky/Clean Category Icon Strip */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="border-b border-stone-200/80 flex items-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
+          {SHOP_CATEGORIES.map((category) => {
+            const Icon = CATEGORY_ICONS[category];
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setSelectedCategory(category)}
+                className={cn(
+                  "relative flex flex-col items-center gap-1.5 pb-3 pt-1 text-[11px] sm:text-xs font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0",
+                  active
+                    ? "text-[#111817] font-bold"
+                    : "text-stone-500 hover:text-[#111817]"
+                )}
+              >
+                <Icon
                   className={cn(
-                    "relative flex items-center gap-2 px-4 h-10 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer shrink-0",
-                    active
-                      ? "text-white font-semibold"
-                      : "text-stone-600 hover:text-[#111817] hover:bg-stone-100"
+                    "w-5 h-5 transition-colors",
+                    active ? "text-[#15803D]" : "text-stone-400"
                   )}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="activeCategoryPill"
-                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-[#111817]"
-                    />
-                  )}
-                  <Icon
-                    className={cn(
-                      "w-4 h-4 relative z-10",
-                      active ? "text-emerald-400" : "text-stone-500"
-                    )}
+                />
+                <span>{SHORT_LABELS[category]}</span>
+                {active && (
+                  <motion.span
+                    layoutId="categoryActiveLine"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute bottom-0 inset-x-0 h-[2px] rounded-full bg-[#15803D]"
                   />
-                  <span className="relative z-10">{category}</span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      </section>
 
-        {/* Fresh Today: Mobile Snap Carousel -> Desktop 4-Col Grid */}
-        <section className="space-y-4 sm:space-y-5">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-orange-600">
-                Live From Counters Nearby
-              </p>
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111817] mt-1">
-                Fresh stock & today’s specials
+      {/* Main Content Container */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
+        {/* Compact Fresh Today Ticker */}
+        <section className="space-y-3">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-orange-600 animate-pulse" />
+              <h2 className="text-sm sm:text-base font-extrabold text-[#111817]">
+                Fresh from nearby counters today
               </h2>
             </div>
             <Link
               href="/map"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-stone-600 hover:text-[#15803D] transition-colors shrink-0"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-stone-500 hover:text-[#15803D] transition-colors shrink-0"
             >
-              Map
+              Map view
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-4">
+          <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-2.5 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-3">
             {DAILY_UPDATES.map((update) => (
               <Link
                 key={update.id}
                 href={`/shop/${update.shopSlug}`}
-                className="min-w-[82%] sm:min-w-0 snap-start group rounded-2xl bg-white border border-stone-200/85 p-4 hover:border-stone-300 hover:shadow-md transition-all flex flex-col justify-between gap-3.5"
+                className="min-w-[78%] sm:min-w-0 snap-start group rounded-xl bg-[#FFFDF9] border border-amber-200/70 p-3 hover:border-orange-300 hover:shadow-xs transition-all flex items-center gap-3"
               >
-                <div className="flex items-start gap-3">
-                  <img
-                    src={SHOP_THUMBS[update.shopSlug] ?? "/images/shop-kirana.jpg"}
-                    alt={update.shopName}
-                    className="w-12 h-12 rounded-xl object-cover shrink-0 border border-black/[0.06]"
-                  />
-                  <div className="min-w-0">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-orange-700">
-                      {update.badge} · {update.timeAgo}
+                <img
+                  src={SHOP_THUMBS[update.shopSlug] ?? "/images/shop-kirana.jpg"}
+                  alt={update.shopName}
+                  className="w-11 h-11 rounded-lg object-cover shrink-0 border border-black/[0.06]"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-orange-700 truncate">
+                      {update.badge}
                     </span>
-                    <h3 className="text-sm font-bold text-[#111817] truncate mt-0.5">
-                      {update.shopName}
-                    </h3>
-                    <p className="text-[11px] text-stone-400">{update.area}</p>
+                    <span className="text-[10px] text-stone-400 shrink-0 tabular-nums">
+                      {update.timeAgo}
+                    </span>
                   </div>
+                  <p className="text-xs font-semibold text-[#111817] line-clamp-1 mt-0.5 group-hover:text-[#15803D] transition-colors">
+                    {update.title}
+                  </p>
+                  <p className="text-[11px] text-stone-500 truncate mt-0.5">
+                    {update.shopName}
+                  </p>
                 </div>
-
-                <p className="text-xs text-stone-600 leading-relaxed line-clamp-2 group-hover:text-[#111817] transition-colors">
-                  {update.title}
-                </p>
               </Link>
             ))}
           </div>
         </section>
 
         {/* Nearby Shops Grid */}
-        <section id="nearby-shops" className="space-y-5 sm:space-y-6 scroll-mt-24">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <section id="nearby-shops" className="space-y-4 scroll-mt-20">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
-                Neighborhood Directory
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111817] mt-1 tabular-nums">
-                {filteredShops.length} local{" "}
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#111817] tabular-nums">
+                {filteredShops.length}{" "}
                 {filteredShops.length === 1 ? "shop" : "shops"} near you
               </h2>
+              <p className="text-xs text-stone-500">
+                Sorted by distance · {locationText}
+              </p>
             </div>
 
             <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
@@ -398,7 +380,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setOnlyOpen((v) => !v)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0",
+                  "inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0",
                   onlyOpen
                     ? "bg-[#15803D] border-[#15803D] text-white"
                     : "bg-white border-stone-200 text-stone-700 hover:border-stone-300"
@@ -412,7 +394,7 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setOnlyDelivery((v) => !v)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0",
+                  "inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0",
                   onlyDelivery
                     ? "bg-[#15803D] border-[#15803D] text-white"
                     : "bg-white border-stone-200 text-stone-700 hover:border-stone-300"
@@ -424,26 +406,27 @@ export default function HomePage() {
 
               <Link
                 href="/map"
-                className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-full text-xs font-semibold border border-stone-200 bg-white text-[#111817] hover:border-stone-300 transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full text-xs font-semibold border border-stone-200 bg-white text-[#111817] hover:border-stone-300 transition-colors whitespace-nowrap shrink-0"
               >
                 <MapPin className="w-3.5 h-3.5 text-[#15803D]" />
-                Map view
+                Google Map
               </Link>
             </div>
           </div>
 
           {filteredShops.length === 0 ? (
-            <div className="rounded-3xl border border-dashed border-stone-300 bg-white p-10 sm:p-12 text-center space-y-3">
-              <Store className="w-10 h-10 text-stone-400 mx-auto" />
-              <h3 className="font-bold text-lg text-[#111817]">
+            <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-10 text-center space-y-3">
+              <Store className="w-9 h-9 text-stone-400 mx-auto" />
+              <h3 className="font-bold text-base text-[#111817]">
                 No matching shops found
               </h3>
-              <p className="text-sm text-stone-500 max-w-md mx-auto">
+              <p className="text-xs sm:text-sm text-stone-500 max-w-md mx-auto">
                 Try clearing your filters or searching everyday essentials like
                 milk, bread, paracetamol, or charger.
               </p>
               <Button
                 variant="outline"
+                size="sm"
                 onClick={() => {
                   setQuery("");
                   setSelectedCategory("All");
@@ -455,7 +438,7 @@ export default function HomePage() {
               </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
               {filteredShops.map(({ shop, matchedProduct }) => (
                 <ShopCard
                   key={shop.id}
@@ -467,33 +450,32 @@ export default function HomePage() {
           )}
         </section>
 
-        {/* Refined Editorial Comparison */}
-        <section className="rounded-3xl bg-white border border-stone-200/80 p-5 sm:p-10 space-y-6 sm:space-y-8">
-          <div className="max-w-2xl space-y-2">
-            <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-[#15803D]">
-              Why NexLo Exists
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#111817]">
-              Neighborhood trust,{" "}
-              <span className="font-editorial text-[#15803D] text-[1.08em]">
-                without dark-store markups.
+        {/* Compact Unified Comparison Table */}
+        <section className="rounded-2xl bg-white border border-stone-200/85 overflow-hidden">
+          <div className="px-5 py-4 sm:px-7 sm:py-5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#111817]">
+              Why neighbors choose NexLo over{" "}
+              <span className="font-editorial text-[#15803D] text-[1.1em]">
+                5-minute dark stores
               </span>
             </h2>
+            <span className="text-xs text-stone-400">
+              Transparent local commerce
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            <div className="rounded-2xl bg-[#FAFAF8] border border-stone-200/80 p-5 sm:p-6 space-y-4">
-              <h3 className="font-bold text-sm sm:text-base text-stone-500">
-                Typical 5-Minute Dark-Store Apps
-              </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-stone-500">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-stone-100">
+            <div className="p-5 sm:p-6 space-y-3 bg-[#FAFAF8]/60">
+              <p className="text-xs font-bold uppercase tracking-wider text-stone-400">
+                Typical 5-Minute Apps
+              </p>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-stone-500">
                 {[
                   "Handling fees, surge pricing & small-cart penalties",
-                  "Generic warehouse stock—no local bakery or repair shops",
-                  "25–30% commission squeezed out of small merchants",
-                  "No way to ask the shopkeeper a quick question",
+                  "No local bakeries, pharmacies, or repair shops",
+                  "Heavy commissions squeezed from small sellers",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
+                  <li key={item} className="flex items-start gap-2">
                     <Minus className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -501,18 +483,17 @@ export default function HomePage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl bg-emerald-50/50 border border-emerald-200/80 p-5 sm:p-6 space-y-4">
-              <h3 className="font-bold text-sm sm:text-base text-[#111817]">
+            <div className="p-5 sm:p-6 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#15803D]">
                 Local Shops on NexLo
-              </h3>
-              <ul className="space-y-3 text-xs sm:text-sm text-[#111817] font-medium">
+              </p>
+              <ul className="space-y-2.5 text-xs sm:text-sm text-[#111817] font-medium">
                 {[
-                  "0% commission & zero convenience fees—pay MRP directly",
-                  "Discover bakeries, hardware, pharmacies & mobile repair nearby",
-                  "Order via WhatsApp or call in 10 seconds with a pre-filled list",
-                  "Choose home delivery or skip-the-line pickup via Google Maps",
+                  "0% commission & zero convenience fees—pay MRP direct",
+                  "Order in seconds via pre-filled WhatsApp list or call",
+                  "Local delivery or quick store pickup via Google Maps",
                 ].map((item) => (
-                  <li key={item} className="flex items-start gap-2.5">
+                  <li key={item} className="flex items-start gap-2">
                     <Check className="w-4 h-4 text-[#15803D] shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </li>
@@ -522,40 +503,43 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Refined Shopkeeper Callout */}
-        <section className="rounded-3xl bg-[#111817] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-4 sm:space-y-5">
-            <span className="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.12em] text-emerald-400">
-              For Shop Owners
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold leading-tight">
-              Run a local store? Keep your customers{" "}
-              <span className="font-editorial text-emerald-400 text-[1.1em]">
-                and your margins.
+        {/* Sleek Shopkeeper Banner */}
+        <section className="rounded-2xl bg-[#111817] text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-8 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div className="space-y-1.5 max-w-xl">
+              <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-emerald-400">
+                For Local Shopkeepers
               </span>
-            </h2>
-            <p className="text-sm sm:text-base text-stone-300 max-w-xl leading-relaxed">
-              Upload your product photos in minutes, get a printable counter QR
-              code, and receive structured orders directly on your WhatsApp.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <h2 className="text-xl sm:text-2xl font-extrabold leading-snug">
+                Own a neighborhood shop?{" "}
+                <span className="font-editorial text-emerald-400 text-[1.1em]">
+                  Go online in 2 minutes.
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-stone-300">
+                Showcase products, print a counter QR code, and take WhatsApp
+                orders with 0% commission.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 shrink-0">
               <Link
                 href="/partner/register"
-                className="inline-flex items-center justify-center gap-2 px-6 h-11 rounded-xl bg-[#16A34A] text-white text-sm font-semibold hover:bg-[#15803D] transition-colors"
+                className="inline-flex items-center justify-center gap-1.5 px-5 h-10 rounded-xl bg-[#16A34A] text-white text-xs font-semibold hover:bg-[#15803D] transition-colors"
               >
-                Register your shop free
-                <ArrowRight className="w-4 h-4" />
+                Register free
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <Link
                 href="/partner"
-                className="inline-flex items-center justify-center gap-2 px-5 h-11 rounded-xl border border-white/15 text-white text-sm font-semibold hover:bg-white/10 transition-colors"
+                className="inline-flex items-center justify-center px-4 h-10 rounded-xl border border-white/15 text-white text-xs font-semibold hover:bg-white/10 transition-colors"
               >
-                How it works
+                Learn more
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 h-52 sm:h-64 lg:h-full min-h-[220px]">
+          <div className="hidden lg:block lg:col-span-4 h-44">
             <img
               src="/images/shop-produce.jpg"
               alt="Fresh local produce store"
