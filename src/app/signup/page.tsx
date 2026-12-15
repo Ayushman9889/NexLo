@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { NexLoLogo } from "@/components/nexlo-logo";
@@ -19,18 +21,43 @@ const signUpSchema = z.object({
 type SignUpValues = z.infer<typeof signUpSchema>;
 
 export default function SignUpPage() {
-  const [createdName, setCreatedName] = useState<string | null>(null);
+  const router = useRouter();
+  const supabase = useMemo(() => createClient(), []);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [needsConfirmation, setNeedsConfirmation] = useState<string | null>(
+    null
+  );
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
   });
 
-  const onSubmit = (data: SignUpValues) => {
-    setCreatedName(data.fullName);
+  const onSubmit = async (data: SignUpValues) => {
+    setAuthError(null);
+    const { data: result, error } = await supabase.auth.signUp({
+      email: data.email,
+      password: data.password,
+      options: {
+        data: { full_name: data.fullName },
+      },
+    });
+
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+
+    if (result.session) {
+      router.push("/");
+      router.refresh();
+      return;
+    }
+
+    setNeedsConfirmation(data.email);
   };
 
   return (
@@ -70,21 +97,30 @@ export default function SignUpPage() {
               </p>
             </div>
 
-            {createdName ? (
+            {needsConfirmation ? (
               <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-3">
                 <CheckCircle2 className="w-8 h-8 text-[#15803D] mx-auto" />
                 <p className="text-sm font-semibold text-emerald-950">
-                  Welcome, {createdName}! Your NexLo account is ready.
+                  Check {needsConfirmation} to confirm your account!
+                </p>
+                <p className="text-xs text-emerald-800">
+                  Once confirmed, sign in to manage your stores or bookmarks.
                 </p>
                 <Link
-                  href="/"
+                  href="/signin"
                   className="inline-block px-5 py-2.5 rounded-xl bg-[#15803D] text-white text-xs font-semibold"
                 >
-                  Start exploring
+                  Go to Sign in
                 </Link>
               </div>
             ) : (
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                {authError && (
+                  <div className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                    {authError}
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-xs font-semibold text-[#121714] mb-1.5">
                     Full name
@@ -135,8 +171,14 @@ export default function SignUpPage() {
                   )}
                 </div>
 
-                <Button type="submit" size="lg" variant="dark" className="w-full">
-                  Create account
+                <Button
+                  type="submit"
+                  size="lg"
+                  variant="dark"
+                  disabled={isSubmitting}
+                  className="w-full"
+                >
+                  {isSubmitting ? "Creating account..." : "Create account"}
                 </Button>
 
                 <p className="text-center text-xs text-[#656B67] pt-1">

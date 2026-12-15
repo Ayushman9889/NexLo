@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { CheckCircle2 } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { NexLoLogo } from "@/components/nexlo-logo";
@@ -18,18 +19,32 @@ const signInSchema = z.object({
 type SignInValues = z.infer<typeof signInSchema>;
 
 export default function SignInPage() {
-  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const router = useRouter();
+  const supabase = useMemo(() => createClient(), []);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<SignInValues>({
     resolver: zodResolver(signInSchema),
   });
 
-  const onSubmit = (data: SignInValues) => {
-    setSignedInEmail(data.email);
+  const onSubmit = async (data: SignInValues) => {
+    setAuthError(null);
+    const { error } = await supabase.auth.signInWithPassword({
+      email: data.email,
+      password: data.password,
+    });
+
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+
+    router.push("/");
+    router.refresh();
   };
 
   return (
@@ -69,78 +84,67 @@ export default function SignInPage() {
               </p>
             </div>
 
-            {signedInEmail ? (
-              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-center space-y-3">
-                <CheckCircle2 className="w-8 h-8 text-[#15803D] mx-auto" />
-                <p className="text-sm font-semibold text-emerald-950">
-                  Signed in as {signedInEmail}
-                </p>
-                <div className="flex gap-2 justify-center">
-                  <Link
-                    href="/"
-                    className="px-4 py-2 rounded-xl bg-[#15803D] text-white text-xs font-semibold"
-                  >
-                    Explore shops
-                  </Link>
-                  <Link
-                    href="/partner/dashboard"
-                    className="px-4 py-2 rounded-xl bg-white border border-[#E6E4DD] text-xs font-semibold"
-                  >
-                    Store dashboard
-                  </Link>
-                </div>
+            {authError && (
+              <div className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                {authError}
               </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#121714] mb-1.5">
-                    Email address
-                  </label>
-                  <Input
-                    type="email"
-                    autoComplete="email"
-                    placeholder="you@example.com"
-                    {...register("email")}
-                  />
-                  {errors.email && (
-                    <p className="text-xs text-red-600 mt-1">
-                      {errors.email.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#121714] mb-1.5">
-                    Password
-                  </label>
-                  <Input
-                    type="password"
-                    autoComplete="current-password"
-                    placeholder="••••••••"
-                    {...register("password")}
-                  />
-                  {errors.password && (
-                    <p className="text-xs text-red-600 mt-1">
-                      {errors.password.message}
-                    </p>
-                  )}
-                </div>
-
-                <Button type="submit" size="lg" variant="dark" className="w-full">
-                  Sign in
-                </Button>
-
-                <p className="text-center text-xs text-[#656B67] pt-1">
-                  New to NexLo?{" "}
-                  <Link
-                    href="/signup"
-                    className="text-[#15803D] font-bold hover:underline"
-                  >
-                    Create an account
-                  </Link>
-                </p>
-              </form>
             )}
+
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#121714] mb-1.5">
+                  Email address
+                </label>
+                <Input
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  {...register("email")}
+                />
+                {errors.email && (
+                  <p className="text-xs text-red-600 mt-1">
+                    {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#121714] mb-1.5">
+                  Password
+                </label>
+                <Input
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  {...register("password")}
+                />
+                {errors.password && (
+                  <p className="text-xs text-red-600 mt-1">
+                    {errors.password.message}
+                  </p>
+                )}
+              </div>
+
+              <Button
+                type="submit"
+                size="lg"
+                variant="dark"
+                disabled={isSubmitting}
+                className="w-full"
+              >
+                {isSubmitting ? "Signing in..." : "Sign in"}
+              </Button>
+
+              <p className="text-center text-xs text-[#656B67] pt-1">
+                New to NexLo?{" "}
+                <Link
+                  href="/signup"
+                  className="text-[#15803D] font-bold hover:underline"
+                >
+                  Create an account
+                </Link>
+              </p>
+            </form>
           </div>
         </div>
       </div>
