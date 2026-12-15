@@ -13,7 +13,6 @@ import {
   Store,
 } from "lucide-react";
 import { MOCK_SHOPS } from "@/data/mock-shops";
-import { svgProductThumb } from "@/lib/placeholder-art";
 import type { Product } from "@/types/nexlo";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -40,7 +39,7 @@ export default function PartnerDashboardPage() {
       name: name.trim(),
       unit: unit.trim() || "1 pc",
       price: Number(price) || 0,
-      imageUrl: svgProductThumb("🛍️", "#F0FDF4"),
+      imageUrl: shop.coverImage,
       category,
       inStock: true,
       isFreshToday: true,
