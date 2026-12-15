@@ -9,19 +9,17 @@ import {
   ArrowRight,
   MapPin,
 } from "lucide-react";
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 
 const BENEFITS = [
   {
     icon: MessageCircle,
     title: "Orders Straight to Your WhatsApp",
-    desc: "Customers browse your products and send a neat item list directly to your WhatsApp or call you.",
+    desc: "Customers browse your real product photos and send a neat item list directly to your WhatsApp or call you.",
   },
   {
     icon: TrendingUp,
     title: "0% Commission. Keep 100% Profit.",
-    desc: "No payment gateway cuts, no middleman fees, and no payout delays—customers pay you directly.",
+    desc: "No payment gateway cuts, no middleman fees, and no payout delays—customers pay you directly on delivery or pickup.",
   },
   {
     icon: MapPin,
@@ -31,84 +29,105 @@ const BENEFITS = [
   {
     icon: QrCode,
     title: "Free Shop QR Code & Link",
-    desc: "Print your NexLo QR code for your counter or share your catalog link on your WhatsApp Status daily.",
+    desc: "Print your NexLo QR code for your shop counter or share your catalog link on your WhatsApp Status daily.",
   },
 ];
 
 export default function PartnerPage() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
-      {/* Hero */}
-      <section className="rounded-3xl bg-surface border border-border p-6 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-7 space-y-5">
-          <Badge variant="saffron">For Local Shopkeepers</Badge>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground leading-tight">
-            Compete with 5-minute delivery apps—on{" "}
-            <span className="text-emerald">your own terms</span>.
-          </h1>
-          <p className="text-base text-muted leading-relaxed">
-            Bring your neighborhood shop online in 2 minutes. Upload product
-            photos, show your timings and Google Maps location, and receive
-            direct WhatsApp orders with zero commissions.
-          </p>
+    <div className="space-y-12 pb-12">
+      {/* Dark Photographic Partner Hero */}
+      <section className="relative bg-slate-950 overflow-hidden">
+        <img
+          src="/images/shop-bakery.jpg"
+          alt="Local shop partner counter"
+          className="absolute inset-0 w-full h-full object-cover opacity-35"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/55" />
 
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link
-              href="/partner/register"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald text-white font-semibold hover:bg-emerald-dark transition-colors"
-            >
-              Register Your Shop Free
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/partner/dashboard"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-border bg-surface text-foreground font-semibold hover:bg-slate-50 transition-colors"
-            >
-              <Store className="w-4 h-4 text-emerald" />
-              Open Shop Dashboard
-            </Link>
-          </div>
-        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/20 border border-orange-400/30 text-orange-300 text-xs font-bold">
+              For Local Shopkeepers & Neighborhood Businesses
+            </span>
 
-        <div className="lg:col-span-5">
-          <Card className="p-6 bg-gradient-to-br from-emerald-50 to-white border-emerald-200 space-y-4">
-            <h2 className="font-bold text-lg text-foreground">
-              Get ready in 3 simple steps
-            </h2>
-            <ul className="space-y-3 text-sm">
-              {[
-                "Enter shop name, area & Google Maps location",
-                "Add your WhatsApp number & delivery/pickup choice",
-                "Upload product photos & share your NexLo QR code",
-              ].map((step, i) => (
-                <li key={step} className="flex items-start gap-2.5">
-                  <span className="w-6 h-6 rounded-full bg-emerald text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
-                    {i + 1}
-                  </span>
-                  <span className="text-slate-700 font-medium">{step}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="pt-2 border-t border-emerald-200/70 flex items-center gap-2 text-xs text-emerald-800 font-semibold">
-              <CheckCircle2 className="w-4 h-4" />
-              No GST or payment gateway required to start
+            <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-[1.12]">
+              Beat 5-minute delivery apps—with{" "}
+              <span className="text-emerald-400">zero commission.</span>
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-200 max-w-2xl leading-relaxed">
+              Put your shop on NexLo in 2 minutes. Upload product photos, pin
+              your store on Google Maps, and take orders directly on WhatsApp.
+            </p>
+
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Link
+                href="/partner/register"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-500 text-white text-sm font-bold hover:bg-emerald-600 transition-colors shadow-lg"
+              >
+                Register Your Shop Free
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/partner/dashboard"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-semibold hover:bg-white/20 transition-colors"
+              >
+                <Store className="w-4 h-4 text-emerald-400" />
+                Preview Shop Dashboard
+              </Link>
             </div>
-          </Card>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl bg-white/95 backdrop-blur-xl p-6 sm:p-7 shadow-2xl space-y-5">
+              <h2 className="font-extrabold text-lg text-slate-900">
+                Go online in 3 simple steps
+              </h2>
+              <ul className="space-y-4 text-sm">
+                {[
+                  "Enter shop name, area & Google Maps location",
+                  "Add your WhatsApp number & delivery/pickup choice",
+                  "Upload product photos & share your NexLo QR code",
+                ].map((step, i) => (
+                  <li key={step} className="flex items-start gap-3">
+                    <span className="w-7 h-7 rounded-full bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+                      {i + 1}
+                    </span>
+                    <span className="text-slate-700 font-medium pt-0.5">
+                      {step}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-3 border-t border-slate-200 flex items-center gap-2 text-xs text-emerald-700 font-bold">
+                <CheckCircle2 className="w-4 h-4" />
+                No payment gateway or GST required to start
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Benefits Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {/* Benefits Bento Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
         {BENEFITS.map(({ icon: Icon, title, desc }) => (
-          <Card key={title} className="p-6 flex items-start gap-4">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald flex items-center justify-center shrink-0">
-              <Icon className="w-5 h-5" />
+          <div
+            key={title}
+            className="rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-7 flex items-start gap-4 shadow-xs hover:shadow-md transition-all"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+              <Icon className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="font-bold text-base text-foreground">{title}</h3>
-              <p className="text-sm text-muted mt-1 leading-relaxed">{desc}</p>
+              <h3 className="font-bold text-base sm:text-lg text-slate-900">
+                {title}
+              </h3>
+              <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
+                {desc}
+              </p>
             </div>
-          </Card>
+          </div>
         ))}
       </section>
     </div>
