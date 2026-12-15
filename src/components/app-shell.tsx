@@ -110,8 +110,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               call—zero commissions, zero middlemen.
             </p>
             <p className="text-xs text-slate-400 mt-4">
-              © {new Date().getFullYear()} NexLo Technologies · Built for Local
-              Commerce
+              © 2026 NexLo Technologies · Built for Local Commerce
             </p>
           </div>
 

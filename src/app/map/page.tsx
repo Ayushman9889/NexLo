@@ -16,8 +16,8 @@ import {
   buildGoogleMapsDirectionsUrl,
   buildWhatsAppInquiryUrl,
   formatDistance,
-  isShopOpenNow,
 } from "@/lib/whatsapp";
+import { useIsShopOpen } from "@/lib/use-shop-open";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ export default function MapPage() {
   const selectedShop =
     MOCK_SHOPS.find((s) => s.id === selectedShopId) ?? MOCK_SHOPS[0];
 
-  const open = isShopOpenNow(
+  const open = useIsShopOpen(
     selectedShop.openingTime,
     selectedShop.closingTime,
     selectedShop.workingDays

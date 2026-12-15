@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useSyncExternalStore } from "react";
 
 interface SavedShopsContextValue {
   savedIds: string[];
@@ -15,38 +15,69 @@ const SavedShopsContext = createContext<SavedShopsContextValue>({
 });
 
 const STORAGE_KEY = "nexlo_saved_shops_v1";
+const EMPTY_IDS: string[] = [];
+const listeners = new Set<() => void>();
+let cachedRaw: string | null = null;
+let cachedParsed: string[] = EMPTY_IDS;
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === STORAGE_KEY) callback();
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSnapshot(): string[] {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === cachedRaw) return cachedParsed;
+    cachedRaw = raw;
+    if (!raw) {
+      cachedParsed = EMPTY_IDS;
+      return cachedParsed;
+    }
+    const parsed = JSON.parse(raw);
+    cachedParsed = Array.isArray(parsed) ? parsed : EMPTY_IDS;
+    return cachedParsed;
+  } catch {
+    return EMPTY_IDS;
+  }
+}
+
+function getServerSnapshot(): string[] {
+  return EMPTY_IDS;
+}
 
 export function SavedShopsProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const savedIds = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
+  const toggleSave = (shopId: string) => {
+    const current = getSnapshot();
+    const next = current.includes(shopId)
+      ? current.filter((id) => id !== shopId)
+      : [...current, shopId];
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setSavedIds(parsed);
-      }
+      const raw = JSON.stringify(next);
+      localStorage.setItem(STORAGE_KEY, raw);
+      cachedRaw = raw;
+      cachedParsed = next;
     } catch {
       // ignore storage errors
     }
-  }, []);
-
-  const toggleSave = (shopId: string) => {
-    setSavedIds((prev) => {
-      const next = prev.includes(shopId)
-        ? prev.filter((id) => id !== shopId)
-        : [...prev, shopId];
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore storage errors
-      }
-      return next;
-    });
+    listeners.forEach((l) => l());
   };
 
   const isSaved = (shopId: string) => savedIds.includes(shopId);

@@ -23,8 +23,8 @@ import {
   buildWhatsAppInquiryUrl,
   buildWhatsAppOrderUrl,
   formatDistance,
-  isShopOpenNow,
 } from "@/lib/whatsapp";
+import { useIsShopOpen } from "@/lib/use-shop-open";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { useSavedShops } from "@/components/saved-shops-context";
@@ -33,7 +33,7 @@ import { cn } from "@/lib/utils";
 export function ShopDetailClient({ shop }: { shop: Shop }) {
   const { isSaved, toggleSave } = useSavedShops();
   const saved = isSaved(shop.id);
-  const open = isShopOpenNow(
+  const open = useIsShopOpen(
     shop.openingTime,
     shop.closingTime,
     shop.workingDays

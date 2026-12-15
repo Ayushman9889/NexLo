@@ -16,8 +16,8 @@ import type { Shop } from "@/types/nexlo";
 import {
   buildWhatsAppInquiryUrl,
   formatDistance,
-  isShopOpenNow,
 } from "@/lib/whatsapp";
+import { useIsShopOpen } from "@/lib/use-shop-open";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { useSavedShops } from "@/components/saved-shops-context";
@@ -31,7 +31,7 @@ interface ShopCardProps {
 export function ShopCard({ shop, matchedProductName }: ShopCardProps) {
   const { isSaved, toggleSave } = useSavedShops();
   const saved = isSaved(shop.id);
-  const open = isShopOpenNow(
+  const open = useIsShopOpen(
     shop.openingTime,
     shop.closingTime,
     shop.workingDays
