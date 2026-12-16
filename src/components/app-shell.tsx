@@ -41,9 +41,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, signOut } = useAuth();
   const { locationText, setLocationText, detecting, detectLocation } =
     useLocationContext();
-  const { query, setQuery } = useSearchContext();
+  const { query, setQuery, resetFilters } = useSearchContext();
   const [locOpen, setLocOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+
+  const handleHomeReset = () => {
+    resetFilters();
+    if (pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const userLabel =
     (user?.user_metadata?.full_name as string | undefined) ||
@@ -69,7 +76,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="h-14 md:h-[66px] flex items-center justify-between gap-2.5 lg:gap-5">
             {/* Brand + Neighborhood Selector */}
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <Link href="/" className="shrink-0">
+              <Link
+                href="/"
+                onClick={handleHomeReset}
+                aria-label="NexLo Home"
+                className="shrink-0"
+              >
                 <NexLoLogo size="md" />
               </Link>
 
@@ -361,7 +373,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <h4 className="text-xs font-bold text-[#121714]">Explore</h4>
               <ul className="space-y-2 text-xs sm:text-sm text-[#656B67]">
                 <li>
-                  <Link href="/" className="hover:text-[#121714] transition-colors">
+                  <Link
+                    href="/"
+                    onClick={handleHomeReset}
+                    className="hover:text-[#121714] transition-colors"
+                  >
                     Nearby Stores
                   </Link>
                 </li>
@@ -435,6 +451,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={href}
                 href={href}
+                onClick={href === "/" ? handleHomeReset : undefined}
                 className={cn(
                   "relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold transition-all active:scale-95",
                   active ? "text-[#15803D]" : "text-[#656B67]"

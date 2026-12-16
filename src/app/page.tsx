@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import Link from "next/link";
 import {
   MapPin,
@@ -93,10 +93,17 @@ const SHOP_THUMBS: Record<string, string> = {
 export default function HomePage() {
   const { shops, dailyUpdates } = useShopsData();
   const { locationText } = useLocationContext();
-  const { query, setQuery } = useSearchContext();
-  const [selectedCategory, setSelectedCategory] = useState<ShopCategory>("All");
-  const [onlyOpen, setOnlyOpen] = useState(false);
-  const [onlyDelivery, setOnlyDelivery] = useState(false);
+  const {
+    query,
+    setQuery,
+    selectedCategory,
+    setSelectedCategory,
+    onlyOpen,
+    setOnlyOpen,
+    onlyDelivery,
+    setOnlyDelivery,
+    resetFilters,
+  } = useSearchContext();
 
   const featuredItems = useMemo(() => {
     return UNIQUE_FEATURED_ITEMS.map(({ shopSlug, matchName }) => {
@@ -158,7 +165,7 @@ export default function HomePage() {
     !onlyDelivery;
 
   return (
-    <div className="space-y-6 sm:space-y-8 pb-6">
+    <div className="pb-6">
       {/* Editorial Hero Band */}
       {showShelves && (
         <section className="border-b border-black/[0.07] bg-gradient-to-br from-[#EEF3EC] via-[#FAFAF7] to-[#FCF3E8]">
@@ -226,10 +233,15 @@ export default function HomePage() {
         </section>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9">
+      <div
+        className={cn(
+          "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-9",
+          showShelves ? "pt-6 sm:pt-8" : "pt-5 sm:pt-7"
+        )}
+      >
         {/* Category Tile Strip */}
         <section aria-label="Shop categories">
-          <div className="flex items-start gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-1">
+          <div className="flex items-start gap-3 sm:gap-5 overflow-x-auto no-scrollbar py-2">
             {SHOP_CATEGORIES.map((category) => {
               const meta = CATEGORY_META[category];
               const Icon = meta.icon;
@@ -439,12 +451,7 @@ export default function HomePage() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => {
-                  setQuery("");
-                  setSelectedCategory("All");
-                  setOnlyOpen(false);
-                  setOnlyDelivery(false);
-                }}
+                onClick={resetFilters}
               >
                 Reset filters
               </Button>
