@@ -183,7 +183,7 @@ export default function MapPage() {
                         href={`/shop/${shop.slug}`}
                         className="text-[#15803D] font-bold hover:underline flex items-center gap-0.5"
                       >
-                        Open
+                        View shop
                         <ArrowUpRight className="w-3 h-3" />
                       </Link>
                     </div>

@@ -101,8 +101,42 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
     shop.name
   );
 
+  const whatsappPreview =
+    cartItems.length > 0 ? (
+      <div>
+        <button
+          type="button"
+          onClick={() => setShowPreview((v) => !v)}
+          className="text-xs sm:text-[11px] font-semibold text-zinc-500 hover:text-zinc-900 underline underline-offset-4 cursor-pointer"
+        >
+          {showPreview
+            ? "Hide WhatsApp message preview"
+            : "Preview WhatsApp message"}
+        </button>
+
+        {showPreview && (
+          <div className="mt-2 rounded-xl bg-[#ECE5DD] p-3 text-[11px] text-zinc-800 space-y-1 font-mono leading-relaxed">
+            <p className="font-bold">
+              Hi {shop.name}, I found your shop on NexLo:
+            </p>
+            {cartItems.map(({ product, quantity }) => (
+              <p key={product.id}>
+                • {quantity}× {product.name} ({product.unit}) — ₹
+                {product.price * quantity}
+              </p>
+            ))}
+            <p className="pt-1 font-bold">Total: ₹{totalAmount}</p>
+            <p>
+              Mode: {mode === "delivery" ? "Home Delivery" : "Store Pickup"}
+            </p>
+            {customerNote.trim() && <p>Note: {customerNote.trim()}</p>}
+          </div>
+        )}
+      </div>
+    ) : null;
+
   return (
-    <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 pb-28 lg:pb-12">
+    <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 pb-36 lg:pb-12">
       {/* Banner Photo + Overlapping Storefront Sheet */}
       <div className="relative">
         <div className="h-44 sm:h-60 sm:mt-4 sm:rounded-3xl overflow-hidden bg-zinc-100 relative">
@@ -374,7 +408,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         </div>
 
         {/* Sticky Sidebar + Embedded Google Map */}
-        <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
+        <aside className="lg:col-span-4 space-y-4 lg:sticky lg:top-24">
           <div className="hidden lg:block rounded-2xl card-surface p-5 space-y-3.5">
             <div className="flex items-center justify-between">
               <h3 className="font-bold text-sm text-zinc-900">
@@ -420,39 +454,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               className="w-full h-9 px-3 rounded-xl border border-zinc-200 bg-[#F7F7F5] text-xs outline-none focus:bg-white focus:border-[#0F6B3E]"
             />
 
-            {cartItems.length > 0 && (
-              <div>
-                <button
-                  type="button"
-                  onClick={() => setShowPreview((v) => !v)}
-                  className="text-[11px] font-semibold text-zinc-500 hover:text-zinc-900 underline underline-offset-4 cursor-pointer"
-                >
-                  {showPreview
-                    ? "Hide WhatsApp message preview"
-                    : "Preview WhatsApp message"}
-                </button>
-
-                {showPreview && (
-                  <div className="mt-2 rounded-xl bg-[#ECE5DD] p-3 text-[11px] text-zinc-800 space-y-1 font-mono leading-relaxed">
-                    <p className="font-bold">
-                      Hi {shop.name}, I found your shop on NexLo:
-                    </p>
-                    {cartItems.map(({ product, quantity }) => (
-                      <p key={product.id}>
-                        • {quantity}× {product.name} ({product.unit}) — ₹
-                        {product.price * quantity}
-                      </p>
-                    ))}
-                    <p className="pt-1 font-bold">Total: ₹{totalAmount}</p>
-                    <p>
-                      Mode:{" "}
-                      {mode === "delivery" ? "Home Delivery" : "Store Pickup"}
-                    </p>
-                    {customerNote.trim() && <p>Note: {customerNote.trim()}</p>}
-                  </div>
-                )}
-              </div>
-            )}
+            {whatsappPreview}
 
             <a
               href={whatsappUrl}
@@ -469,14 +471,17 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
             </p>
           </div>
 
-          <div className="rounded-2xl card-surface overflow-hidden">
-            <div className="h-40 bg-zinc-100">
+          <div className="rounded-2xl card-surface overflow-hidden relative isolate z-0">
+            <div className="h-40 bg-zinc-100 relative z-0">
               <iframe
                 title={`Map for ${shop.name}`}
                 src={embedMapUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full border-0"
+                className={cn(
+                  "w-full h-full border-0 relative z-0",
+                  mobileDrawerOpen && "max-lg:hidden"
+                )}
               />
             </div>
             <div className="p-3.5 flex items-center justify-between gap-3">
@@ -510,7 +515,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
         {mobileDrawerOpen && (
           <>
             <div
-              className="lg:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px]"
+              className="lg:hidden fixed inset-0 z-[60] bg-black/40 backdrop-blur-[2px] [transform:translateZ(0)]"
               onClick={() => setMobileDrawerOpen(false)}
             />
             <motion.div
@@ -518,7 +523,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
-              className="lg:hidden fixed inset-x-0 bottom-0 z-50 rounded-t-3xl bg-white border-t border-zinc-200 p-5 pb-8 space-y-4 max-h-[82vh] overflow-y-auto"
+              className="lg:hidden fixed inset-x-0 bottom-0 z-[70] rounded-t-3xl bg-white border-t border-zinc-200 shadow-2xl p-5 pb-8 space-y-4 max-h-[85vh] overflow-y-auto [transform:translateZ(0)]"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -568,6 +573,8 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
                 className="w-full h-11 px-3.5 rounded-xl border border-zinc-200 bg-[#F7F7F5] text-base outline-none focus:bg-white focus:border-[#0F6B3E]"
               />
 
+              {whatsappPreview}
+
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -583,7 +590,7 @@ export function ShopDetailClient({ shop }: { shop: Shop }) {
       </AnimatePresence>
 
       {/* Mobile Sticky WhatsApp Bar */}
-      <div className="lg:hidden fixed bottom-[calc(3.75rem+env(safe-area-inset-bottom)+0.5rem)] inset-x-0 z-40 px-4">
+      <div className="lg:hidden fixed bottom-[calc(3.75rem+env(safe-area-inset-bottom)+0.5rem)] md:bottom-4 inset-x-0 z-50 px-4 [transform:translateZ(0)]">
         <div className="rounded-2xl bg-zinc-900 text-white p-3 shadow-2xl flex items-center justify-between gap-3">
           {totalCount > 0 ? (
             <button
